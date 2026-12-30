@@ -1,0 +1,123 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { catalog, single } from "../../lib/dishes";
+import { useOrder } from "../../lib/store";
+import { useSpin } from "../../lib/useSpin";
+import Stage from "../three/Stage";
+import { Dish, Floor } from "../three/Art";
+import AddButton from "../AddButton";
+import Food from "../Food";
+import { ease } from "../../lib/motion";
+import { reducedMotion } from "../../lib/hooks";
+
+// constant, warna har re-render par dish wapas upar chali jaati
+const START = [0, 6, 4];
+
+// Har dish upar se udkar apni jagah par aati hai
+function Flying({ to, children }) {
+  const ref = useRef();
+  useFrame((state, dt) => {
+    const p = ref.current.position;
+    const k = ease(dt, 2.5);
+    if (Math.abs(to[0] - p.x) + Math.abs(to[1] - p.y) + Math.abs(to[2] - p.z) > 0.002) state.invalidate();
+    p.x += (to[0] - p.x) * k;
+    p.y += (to[1] - p.y) * k;
+    p.z += (to[2] - p.z) * k;
+  });
+  return (
+    <group ref={ref} position={START}>{children}</group>
+  );
+}
+
+const TAU = Math.PI * 2;
+
+// Hero ki tarah: lakdi aur dishes ek saath ghoomte hain.
+// limit = radian per second, taaki table kabhi ek dum se na ghoome
+function Spinner({ turn, limit, children }) {
+  const ref = useRef();
+  const angle = useRef(0);
+  useFrame((state, dt) => {
+    const rest = -turn.current - angle.current;
+    if (Math.abs(rest) > 0.001) {
+      const max = reducedMotion() ? Infinity : limit.current * Math.min(dt, 0.05);
+      angle.current += Math.max(-max, Math.min(max, rest * ease(dt, 5)));
+      state.invalidate();
+    } else angle.current += rest;
+    ref.current.rotation.y = angle.current;
+  });
+  return <group ref={ref}>{children}</group>;
+}
+
+// onTurn dene se drag chhodne par dish par aakar rukta hai
+const noop = () => {};
+const DRAG = 2.4; // haath se ghumate waqt
+const GENTLE = 0.9; // dish add ya remove hone par
+
+export default function Table() {
+  const items = useOrder((s) => s.items);
+  const onTable = Object.keys(items);
+  // turn radian mein hai, isliye dishes kam-zyada hone se drag ki speed nahi badalti
+  const step = TAU / (onTable.length > 1 ? onTable.length : 6);
+  const snap = (v) => Math.round(v / step) * step;
+  const { turn, set, handlers } = useSpin(noop, { px: 260, snap });
+  const limit = useRef(DRAG);
+  const before = useRef(onTable);
+
+  // nayi dish dheere se saamne aati hai; hatane par table paas wali dish par tikta hai
+  const key = onTable.join();
+  useEffect(() => {
+    const added = onTable.findIndex((id) => !before.current.includes(id));
+    const changed = added !== -1 || before.current.length !== onTable.length;
+    before.current = onTable;
+    if (!changed) return;
+    limit.current = GENTLE;
+    if (added === -1) return set(snap(turn.current));
+    const front = added * step;
+    set(front + Math.round((turn.current - front) / TAU) * TAU);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const nudge = (dir) => {
+    limit.current = DRAG;
+    set(snap(turn.current) + dir * step);
+  };
+  const spot = (i) => {
+    if (onTable.length === 1) return [0, 0.55, 0];
+    const a = (i / onTable.length) * Math.PI * 2;
+    return [Math.sin(a) * 2, 0.5, Math.cos(a) * 2];
+  };
+  const size = Math.min(2.5, 14 / Math.max(onTable.length, 4));
+
+  return (
+    <section id="table" className="screen split wood">
+      <Stage className="stage grab" camera={[0, 6, 6.2]} look={[0, 0, 0.45]} {...handlers} onPointerDown={(e) => { limit.current = DRAG; handlers.onPointerDown(e); }}>
+        <Spinner turn={turn} limit={limit}>
+          <Floor name="wood" size={7.2} />
+          {onTable.map((id, i) => (
+            <Flying key={id} to={spot(i)}>
+              <Dish name={id} width={size} position={[0, 0, 0]} />
+            </Flying>
+          ))}
+        </Spinner>
+      </Stage>
+      <div className="arrows left">
+        <button aria-label="Table baayein ghumao" onClick={() => nudge(-1)}>‹</button>
+        <button aria-label="Table daayein ghumao" onClick={() => nudge(1)}>›</button>
+      </div>
+      <div className="side">
+        <h2>Set your table</h2>
+        <p>{onTable.length ? "Table ko pakad kar ghumao." : "Abhi table khali hai. Kuch add karo."}</p>
+        <ul className="list">
+          {single.map((d) => (
+            <li key={d.id}>
+              <Food id={d.id} className="thumb" />
+              <span>{d.name}<small>₹{d.price}</small></span>
+              <AddButton id={d.id} label="+" />
+            </li>
+          ))}
+        </ul>
+        <a className="btn on" href="#box">Order this table</a>
+      </div>
+    </section>
+  );
+}
