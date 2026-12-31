@@ -77,15 +77,54 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
 .side { width: 360px; max-height: 100%; display: flex; flex-direction: column; gap: 6px; }
 .side .list { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: #e8c37a66 transparent; }
 
-/* ---------- layers ---------- */
+/* ---------- layers: exploded view se dum tak ek hi handi ---------- */
 .tall { position: relative; }
-.layers { align-items: center; min-height: 0; transition: background-color 0.8s; }
+.layers { --w: min(720px, 46vw, (100svh - var(--head) - 90px) * 1.35); --word: min(8rem, 7.5vw); align-items: center; min-height: 0; transition: background-color 0.8s; }
 .layers.dum { background-color: #07231f; }
-.giant { position: absolute; top: 15%; inset-inline: 0; font-size: clamp(5rem, 22vw, 20rem); line-height: 1; color: var(--paper); animation: swap 0.5s var(--ease); }
-.pot { --w: min(760px, 96vw, 88svh); position: absolute; z-index: 1; left: 50%; bottom: 40px; width: var(--w); aspect-ratio: 5 / 4; margin-left: calc(var(--w) / -2); transform: scale(calc(0.95 + var(--p, 0) * 0.08)); }
-.pot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.55s ease; }
-.pot img.on { opacity: 1; }
-.line { position: absolute; z-index: 3; left: 5vw; bottom: 90px; max-width: 280px; text-align: left; font-size: 1.15rem; }
+/* garm roshni scroll ke saath badhti hai */
+.glow-scene { position: absolute; inset: 0; opacity: var(--warm, 0); background: radial-gradient(60% 55% at 50% 62%, #ffb04766, #ff6a1f22 45%, transparent 70%), radial-gradient(100% 90% at 50% 55%, transparent 40%, #000000b0); pointer-events: none; }
+.words { position: absolute; z-index: 4; left: 4vw; top: calc(var(--head) + 4vh); text-align: left; pointer-events: none; }
+.giant { font-size: var(--word); line-height: 1.1; color: var(--paper); text-shadow: 0 12px 30px #0006; animation: rise 0.7s var(--ease) both; }
+.line { max-width: min(280px, 22vw); font-size: 1.1rem; animation: rise 0.7s 0.15s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.pot { position: absolute; z-index: 3; left: 50%; bottom: 72px; width: var(--w); aspect-ratio: 5 / 4; margin-left: calc(var(--w) / -2); container-type: inline-size; transform-origin: 50% 100%; transform: scale(var(--s, 0.45)); }
+.pot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.piece { position: absolute; transform: translateY(calc(var(--dy, 0) * 100cqw)); }
+/* hawa mein halka tairna, baithte hi band */
+.bit { position: relative; transform-origin: 50% 50%; filter: brightness(calc(1 - var(--in, 0) * 0.08)); animation: hover 4s ease-in-out calc(var(--i) * -0.7s) infinite; }
+.bit img { display: block; width: 100%; filter: drop-shadow(0 calc((1 - var(--t, 0)) * 14px) 10px rgb(0 0 0 / calc(0.5 - var(--in, 0) * 0.5))); }
+@keyframes hover { 50% { translate: 0 calc((1 - var(--t, 0)) * -1.4cqw); } }
+.paused .bit { animation-play-state: paused; }
+/* gehraai: handi ke andar kinare andhere mein */
+.shade { position: absolute; inset: 0; opacity: var(--in, 0); background: radial-gradient(closest-side, transparent 55%, #1c080066 100%, #1c080088 130%); mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
+.pot > img.cast { right: auto; bottom: auto; height: auto; translate: 0 2%; filter: brightness(0) blur(7px); }
+.pot > img.rim { z-index: 20; pointer-events: none; }
+/* naam: handi chhoti ho tab bhi padhne layak */
+.tag { position: absolute; z-index: 12; transform-origin: left center; transform: translateY(-50%) scale(calc(1 / var(--s, 1))); display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none; }
+.tag::before { content: ""; width: clamp(14px, 4vw, 70px); border-top: 1px dashed var(--gold); }
+.tag b { color: var(--gold); font: 400 clamp(1rem, 2vw, 1.5rem) "Abril Fatface", Georgia, serif; }
+.piece .tag { opacity: clamp(0, 1 - var(--t, 0) * 2.5, 1); }
+
+/* ---------- dum lagne ka jashn ---------- */
+.pot.sealed { animation: thud 0.5s; }
+@keyframes thud { 20% { translate: 0 1.5%; } 40% { translate: -0.8% -0.5%; } 60% { translate: 0.8% 0; } 80% { translate: -0.3% 0; } }
+.aanch { position: absolute; left: 8%; right: 8%; bottom: -6%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, #ffb347ee, #ff5a1f99 45%, transparent); filter: blur(10px); animation: flare 0.6s both, flicker 0.9s 0.6s ease-in-out infinite alternate; }
+@keyframes flare { from { opacity: 0; transform: scale(0.3); } }
+@keyframes flicker { to { opacity: 0.6; transform: scale(1.1, 0.85); } }
+.magic { position: absolute; z-index: 30; inset: 0; pointer-events: none; }
+.ring-glow { position: absolute; left: 14%; top: 20%; width: 72%; height: 46%; border-radius: 50%; border: 3px solid #ffd98a; box-shadow: 0 0 24px 6px #ffb347aa, inset 0 0 24px #ffb347aa; opacity: 0; animation: ripple 1.1s 0.05s ease-out forwards; }
+.ring-glow.late { animation-delay: 0.35s; }
+@keyframes ripple { from { opacity: 1; transform: scale(0.95); } to { opacity: 0; transform: scale(1.6); } }
+.magic b { position: absolute; left: 50%; top: 42%; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #ffe7ad; box-shadow: 0 0 10px 3px #ffa62b; opacity: 0; animation: burst 1.1s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
+@keyframes burst { from { opacity: 1; translate: 0 0; } 60% { opacity: 1; } to { opacity: 0; translate: var(--x) var(--y); scale: 0.3; } }
+/* bhaap: lambi, dhundhli latein jo lehrate hue upar jaati hain */
+.steam { position: absolute; inset: 0; opacity: calc(0.45 + var(--warm, 0) * 0.55); mix-blend-mode: screen; }
+.steam span { position: absolute; top: 26%; height: 24cqw; translate: -50% 0; border-radius: 45% 55% 50% 50%; background: radial-gradient(closest-side, #fff6e6cc, #fff1dc55 55%, transparent); filter: blur(1.4cqw); opacity: 0; animation: steam ease-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translate(0, 4cqw) scale(0.35, 0.5) skewX(0deg); } 20% { opacity: 0.9; } 55% { opacity: 0.6; transform: translate(calc(var(--drift) * -0.6), -16cqw) scale(0.9, 1.3) skewX(9deg); } 100% { opacity: 0; transform: translate(var(--drift), -40cqw) scale(1.7, 1.9) skewX(-11deg); } }
+.magic strong { position: absolute; left: 50%; bottom: 8%; translate: -50%; white-space: nowrap; padding: 8px 22px; border-radius: 99px; background: #9c1f1f; border: 2px solid var(--gold); color: var(--cream); font: 400 clamp(1rem, 4cqw, 1.7rem) "Abril Fatface", Georgia, serif; box-shadow: 0 10px 26px #0008; animation: stamp 0.55s 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes stamp { from { opacity: 0; scale: 2.4; rotate: -16deg; } to { opacity: 1; scale: 1; rotate: -4deg; } }
+.paused .steam span, .paused .aanch { animation-play-state: paused; }
+.layers > .tabs { left: 0; right: 0; bottom: 14px; justify-content: center; }
 
 /* ---------- food images ---------- */
 .food { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #7a2a1c, #24100b 75%); }
@@ -233,9 +272,6 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   .card { flex: 0 0 82%; scroll-snap-align: center; }
   .bill { width: 100%; max-width: 440px; }
   .boxwrap { flex: none; }
-  .giant { top: 20%; }
-  .pot { bottom: 210px; }
-  .line { left: 20px; right: 20px; bottom: 108px; max-width: none; text-align: center; font-size: 1rem; }
   .screen.poster { min-height: 620px; }
   .word { left: 0; right: 0; top: calc(var(--head) + 14px); text-align: center; }
   .plate { left: 0; right: 0; margin-inline: auto; width: min(100%, 50svh); top: calc(var(--head) + 17vw); bottom: auto; }
@@ -252,6 +288,20 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   .buy .row { gap: 4px; }
   .over { padding-inline: 8px; }
   .over nav { gap: 0 14px; font-size: 0.9rem; }
+}
+
+/* ---------- khadi screen: naam upar, neeche handi ---------- */
+@media (max-aspect-ratio: 5/4) {
+  .layers { --word: min(17vw, 9rem); --w: min(760px, 92vw, (100svh - var(--head) - var(--word) - 200px) * 1.35); }
+  .words { display: contents; }
+  .giant { position: absolute; z-index: 4; top: calc(var(--head) + 4px); inset-inline: 0; text-align: center; }
+  .layers .line { position: absolute; z-index: 4; left: 20px; right: 20px; bottom: 62px; max-width: none; text-align: center; font-size: 1rem; }
+  .layers .pot { bottom: 128px; }
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  .layers .pot { margin-left: calc(var(--w) / -2 - 8vw * (1 - var(--s, 1))); }
+  .tag { gap: 4px; }
+  .tag::before { width: 10px; }
 }
 
 /* ---------- phone landscape ---------- */
@@ -280,9 +330,11 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   .dishes li { grid-template-columns: 76px minmax(0, 1fr); }
   .dishes p { display: none; }
   .close { min-height: 34px; }
-  .giant { top: 18%; font-size: 18vw; }
-  .pot { --w: min(56vw, 88svh); bottom: 40px; }
-  .line { left: 16px; right: auto; bottom: 56px; max-width: 28vw; text-align: left; font-size: 0.9rem; }
+  .layers { --word: 14svh; --w: min(46vw, (100svh - var(--head) - 30px) * 1.35); }
+  .layers .pot { bottom: 8px; }
+  .words { left: 16px; top: calc(var(--head) + 8px); }
+  .line { max-width: 26vw; font-size: 0.85rem; }
+  .layers > .tabs { left: 16px; right: auto; bottom: 6px; }
   .screen.poster { min-height: 100svh; }
   .word { left: 3vw; right: auto; top: calc(var(--head) + 6px); font-size: min(11vw, calc(60vw / var(--len))); }
   .plate { left: auto; right: 3vw; top: calc(var(--head) + 8px); bottom: auto; margin: 0; width: min(44vw, 96svh); }
@@ -295,6 +347,6 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .intro { display: none; }
+  .intro, .magic b, .steam, .ring-glow { display: none; }
   .sprinkle span { translate: none; }
 }

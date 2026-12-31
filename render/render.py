@@ -292,7 +292,28 @@ def side(kind):
                         dx, dy = disc_point(0.3); inst(me, (x + dx, y + dy, 0.405), (0, 0, R.uniform(0, 6)))
 
 def ingredient(kind):
-    if kind == "mint":
+    # handi mein girne wale tukde
+    if kind == "gosht":
+        m = mat("chicken", (0.42, 0.065, 0.008), 0.25, bump=0.8, scale=5, var=(0.07, 0.012, 0.003), coat=0.55)
+        inst(blob(m, (1.35, 1.1, 0.8), 0.38, 1.4, 5, 3), (0, 0, 0))
+    elif kind == "pyaaz":
+        ms = [mat("o%d" % i, c, 0.3, coat=0.3) for i, c in enumerate([(0.2, 0.055, 0.006), (0.42, 0.14, 0.012), (0.09, 0.022, 0.004)])]
+        for _ in range(22):
+            x, y = disc_point(0.8); a = R.uniform(0, 6.28); pts = []
+            for i in range(5):
+                a += R.uniform(-0.9, 0.9); x += 0.32 * math.cos(a); y += 0.32 * math.sin(a)
+                pts.append((x * 0.8, y * 0.8, R.uniform(-0.15, 0.2)))
+            tube(pts, R.uniform(0.055, 0.085), R.choice(ms))
+    elif kind == "chawal":
+        g = blob(mat("grain", (0.84, 0.77, 0.58), 0.38, sss=0.25), (0.3, 0.078, 0.07), 0.05, 1, 3)
+        for _ in range(55):
+            x, y = disc_point(1.5); inst(g, (x, y, R.uniform(-0.3, 0.3)), (R.uniform(-.6, .6), R.uniform(-.6, .6), R.uniform(0, 6.28)))
+    elif kind == "kesar":
+        m = mat("strand", (0.55, 0.014, 0.002), 0.4)
+        for _ in range(16):
+            x, y = disc_point(1.1); a = R.uniform(0, 6.28)
+            tube([(x, y, 0), (x + 0.55 * math.cos(a), y + 0.55 * math.sin(a), 0.1), (x + 1.0 * math.cos(a + .4), y + 1.0 * math.sin(a + .4), 0)], 0.05, m)
+    elif kind == "mint":
         green = mat("mint", (0.035, 0.2, 0.008), 0.4, bump=0.5, scale=10, sss=0.15)
         inst(leaf_mesh(green, 3.0, 1.8), (0, 0, 0), (0.25, -0.2, 0.5))
     elif kind == "anise":
@@ -324,14 +345,32 @@ def layer(step):
         if step == 4:
             saffron(1.37, 0.14, 0.3, 240); fried_onions(1.37, 0.14, 0.3, 40); herbs(1.37, 0.14, 0.3, 9)
     elif step == 5:
-        copper = hammered("lid", (0.82, 0.32, 0.17))
-        lathe([(1.55, 0.44), (1.5, 0.55), (1.15, 0.78), (0.6, 0.95), (0.001, 1.0)], copper)
-        brass = mat("knob", (0.83, 0.56, 0.2), 0.2, 1.0)
-        lathe([(0.12, 0.98), (0.09, 1.12), (0.22, 1.24), (0.16, 1.36), (0.001, 1.4)], brass)
-        dough = mat("dough", (0.6, 0.38, 0.17), 0.7, bump=1.0, scale=9, var=(0.28, 0.13, 0.04))
-        ring = blob(dough, (0.14, 0.11, 0.08), 0.35, 2, 3)
-        for i in range(70):
-            a = i / 70 * 6.283; inst(ring, (1.55 * math.cos(a), 1.55 * math.sin(a), 0.45), (0, 0, a + 1.57))
+        lid()
+
+def lid():
+    copper = hammered("lid", (0.82, 0.32, 0.17))
+    lathe([(1.55, 0.44), (1.5, 0.55), (1.15, 0.78), (0.6, 0.95), (0.001, 1.0)], copper)
+    brass = mat("knob", (0.83, 0.56, 0.2), 0.2, 1.0)
+    lathe([(0.12, 0.98), (0.09, 1.12), (0.22, 1.24), (0.16, 1.36), (0.001, 1.4)], brass)
+    dough = mat("dough", (0.6, 0.38, 0.17), 0.7, bump=1.0, scale=9, var=(0.28, 0.13, 0.04))
+    ring = blob(dough, (0.14, 0.11, 0.08), 0.35, 2, 3)
+    for i in range(70):
+        a = i / 70 * 6.283; inst(ring, (1.55 * math.cos(a), 1.55 * math.sin(a), 0.45), (0, 0, a + 1.57))
+
+def part(kind):
+    # exploded view: handi ke bina sirf ek parat
+    meat = mat("chicken", (0.42, 0.065, 0.008), 0.22, bump=0.8, scale=9, var=(0.07, 0.012, 0.003), coat=0.55)
+    if kind == "gosht":
+        surface(mat("marinade", (0.38, 0.09, 0.008), 0.18, bump=0.6, scale=5, coat=0.5), -0.2, 1.34)
+        scatter(blob(meat, (0.34, 0.27, 0.19), 0.38, 2, 5, 3), 1.3, -0.12, 0.0, 13, 0.03, 0.4, 0.9)
+        herbs(1.2, 0.02, 0.02, 6)
+    elif kind == "pyaaz":
+        fried_onions(1.27, 0.05, 0.12, 620)
+    elif kind == "chawal":
+        rice(1.37, 0.14, 0.3, 9500, [(0.84, 0.77, 0.58)] * 3)
+    elif kind == "kesar":
+        rice(1.37, 0.14, 0.2, 9500, [(0.82, 0.72, 0.5), (0.85, 0.45, 0.02), (0.7, 0.2, 0.005)])
+        saffron(1.37, 0.14, 0.2, 260); herbs(1.37, 0.14, 0.2, 9)
 
 def coal_meshes():
     hot = mat("ember", (0.35, 0.04, 0.0), 0.8, bump=1.0, scale=6)
@@ -382,6 +421,10 @@ def render(name):
         side(name); dist, elev, target = 12.5, 46, (0, 0, 0)
     elif name.startswith("layer"):
         layer(int(name[5])); dist, elev, target = 12.5, 40, (0, 0, -0.15)
+    elif name == "lid":  # layer wale camera se, taaki handi par theek baithe
+        lid(); dist, elev, target = 12.5, 40, (0, 0, -0.15)
+    elif name.startswith("part-"):
+        part(name[5:]); dist, elev, target = 12.5, 40, (0, 0, -0.15)
     elif name in ("tray", "wood"):
         (tray if name == "tray" else wood)(); W, H, dist, elev, target = 1100, 1100, 23.6, 90, (0, 0, 0)
     else:
