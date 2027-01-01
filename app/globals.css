@@ -147,25 +147,75 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
 @media (hover: hover) { .card:hover .pic img, .dishes li:hover .pic img { transform: scale(1.05); } }
 
 /* ---------- menu book ---------- */
-.menu { display: flex; justify-content: center; align-items: center; min-height: 100svh; padding: calc(var(--head) + 14px) 16px 22px; overflow: hidden; }
-.book { position: relative; width: min(960px, 100%); height: calc(100svh - var(--head) - 36px); min-height: 440px; max-height: 760px; perspective: 2200px; }
-.page { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 18px; background: var(--paper); color: var(--ink); border: 1px solid #c8a25c; border-radius: 8px 18px 18px 8px; outline: 4px double #c8a25c88; outline-offset: -10px; box-shadow: 0 24px 60px #0008; }
-.heading { text-align: center; margin: 10px 0 4px; } .heading p { margin: 0; font-size: 0.85rem; }
-.dishes { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; align-content: start; padding: 8px 6px; text-align: left; }
-.dishes li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: start; border-bottom: 1px dashed #3a281844; padding-bottom: 12px; }
-.dishes h3 { font-size: 1.1rem; } .dishes p { font-size: 0.82rem; line-height: 1.45; margin: 4px 0 8px; }
+/* ek panna (phone/tablet): kitaab jitni lambi ho, page khud scroll hota hai */
+.menu { min-height: 100svh; }
+.menu-stage { display: flex; justify-content: center; align-items: center; min-height: 100svh; padding: calc(var(--head) + 14px) 18px 22px; overflow: hidden; }
+/* ek panne mein khula cover sirf patli jild jaisa dikhe, bada panel nahi */
+.book { position: relative; width: min(600px, 100%); perspective: 9000px; perspective-origin: left center; }
+.page { display: flex; flex-direction: column; padding: 14px 14px 8px; background: var(--paper); color: var(--ink); text-align: left; }
+.page.right { position: relative; border-radius: 4px 14px 14px 4px; outline: 3px double #c8a25c99; outline-offset: -8px; box-shadow: 0 0 0 7px #4d2314, 0 24px 50px 6px #0007; }
+.intro-row { display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: center; }
+.page .chips { gap: 6px; }
+.page .btn { min-height: 38px; }
+.page .btn:not(.on) { border-color: #3a281866; }
+.heading h2 { font-size: 1.9rem; } .heading p { margin: 0; font-size: 0.8rem; }
+.dishes { display: flex; flex-direction: column; margin-top: 8px; }
+.dishes li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 2px; border-top: 1px dashed #3a281844; }
+.dishes .food { aspect-ratio: 1; }
+.dishes h3 { font-size: 1.05rem; line-height: 1.25; }
+.dishes p { font-size: 0.78rem; line-height: 1.4; margin: 3px 0 6px; }
 .buy { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-.mark { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 2px solid #8a3b12; background: radial-gradient(circle, #8a3b12 45%, transparent 50%); }
+.buy .btn { min-height: 36px; padding: 0 14px; font-size: 0.82rem; }
+.buy .row { gap: 4px; }
+.mark { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border: 2px solid #8a3b12; background: radial-gradient(circle, #8a3b12 45%, transparent 50%); }
 .mark.veg { border-color: #1a7a2e; background: radial-gradient(circle, #1a7a2e 45%, transparent 50%); }
-.close { align-self: center; min-height: 44px; padding: 0 16px; background: none; border: 0; color: var(--ink); font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
-/* cover: kabhi hide nahi hota, sirf kabze par ghoomta hai */
-.cover { position: absolute; inset: 0; z-index: 2; border: 0; background: none; padding: 0; cursor: pointer; transform-origin: left center; transform-style: preserve-3d; transition: transform 1.1s var(--ease); }
-.open .cover { transform: rotateY(-112deg); pointer-events: none; }
-.face { position: absolute; inset: 0; border-radius: 8px 18px 18px 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(120deg, #3b1a10, #6a3019); border: 6px double #e8c37a66; color: var(--gold); box-shadow: 0 24px 60px #0008; }
+.close { align-self: center; min-height: 36px; padding: 0 16px; background: none; border: 0; color: var(--ink); font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
+.cover { position: absolute; inset: 0; z-index: 2; transform-origin: left center; transform-style: preserve-3d; transition: transform 1.1s var(--ease); }
+.open .cover { transform: rotateY(-92.5deg); pointer-events: none; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.book .front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; padding: 0; cursor: pointer; border-radius: 8px 18px 18px 8px; background: linear-gradient(120deg, #3b1a10, #6a3019); border: 6px double #e8c37a66; color: var(--gold); box-shadow: 0 24px 60px #0008; transform: translateZ(1px); }
 .front strong { font: 400 clamp(2rem, 6vw, 3.4rem) "Abril Fatface", Georgia, serif; }
 .front small { font: 0.9rem "Inter Variable", system-ui, sans-serif; }
-.back { transform: rotateY(180deg); background: linear-gradient(90deg, #d8c39a, #f1e3c2); border: 8px solid #4d2314; }
+.book .back { transform: rotateY(180deg) translateZ(1px); border-radius: 18px 8px 8px 18px; background: linear-gradient(90deg, #d8c39a, #f1e3c2); border: 7px solid #4d2314; }
+.folio { align-self: center; display: flex; align-items: center; min-height: 36px; font-size: 0.75rem; opacity: 0.7; }
+
+/* khuli kitaab: do panne, poori screen ke andar */
+@media (min-width: 900px) and (min-height: 500px) {
+  .menu-stage { padding: calc(var(--head) + 18px) 24px 18px; }
+  .book { --h: min(640px, 100svh - var(--head) - 36px); height: var(--h); width: min(1100px, 100%, var(--h) * 1.85); transform: translateX(-25%); transition: transform 1.1s var(--ease); }
+  .book { perspective: 2600px; perspective-origin: center; }
+  .book.open { transform: none; }
+  .page.right .dishes li:first-child { border-top-color: transparent; }
+  .page { container-type: size; height: 100%; padding: 16px 22px 8px; }
+  .page.right { position: absolute; inset: 0 0 0 50%; border-radius: 0 12px 12px 0; outline: 0; background: linear-gradient(90deg, #cdb98f, var(--paper) 7%, var(--paper) 97%, #e3d3ac); box-shadow: 7px 0 0 #4d2314, 0 7px 0 #4d2314, 7px 7px 0 #4d2314, 0 -7px 0 #4d2314, 7px -7px 0 #4d2314, 0 26px 50px 8px #0007; }
+  .cover { inset: 0 0 0 50%; }
+  .open .cover { transform: rotateY(-180deg); pointer-events: auto; }
+  .book .front { border-radius: 0 14px 14px 0; }
+  .book .back { border: 0; border-radius: 12px 0 0 12px; background: #4d2314; box-shadow: none; overflow: visible; }
+  .page.left { border-radius: 12px 0 0 12px; background: linear-gradient(270deg, #cdb98f, var(--paper) 7%, var(--paper) 97%, #e3d3ac); box-shadow: -7px 0 0 #4d2314, 0 7px 0 #4d2314, -7px 7px 0 #4d2314, 0 -7px 0 #4d2314, -7px -7px 0 #4d2314; }
+  /* dono panno par barabar teen khaane, taaki lakeerein seedh mein rahein */
+  .page .intro-row { flex: 1; min-height: 0; gap: min(10px, 2cqh); }
+  .heading h2 { font-size: min(2.4rem, 7cqh); }
+  .page .chips { flex-wrap: nowrap; }
+  .page .chips .btn { padding: 0 12px; font-size: 0.82rem; white-space: nowrap; }
+  .dishes { flex: 0 0 auto; height: calc((100cqh - 36px) / 3 * var(--rows)); margin: 0; }
+  .dishes li { flex: 1; min-height: 0; grid-template-columns: min(128px, 25cqh, 28cqw) minmax(0, 1fr); gap: 14px; padding: 4px 2px; }
+  .dishes h3 { font-size: clamp(0.95rem, 3.1cqh, 1.15rem); }
+  .dishes p { font-size: clamp(0.72rem, 2.2cqh, 0.84rem); line-height: 1.35; margin: 2px 0 min(6px, 1cqh); }
+  .buy .btn { min-height: clamp(30px, 6cqh, 36px); }
+  .close, .folio { height: 36px; flex: none; margin-top: auto; }
+}
+
+/* section ruka rehta hai, phir scroll ke saath cover ghoomta hai (--o MenuBook.jsx se aata hai) */
+@media (min-width: 900px) and (min-height: 500px), (min-width: 600px) and (min-height: 900px) {
+  .menu { height: 250svh; }
+  .menu-stage { position: sticky; top: 0; height: 100svh; }
+  .book { --turn: -92.5deg; }
+  .menu .cover { transform: rotateY(calc(var(--o, 0) * var(--turn))); transition: none; }
+}
+@media (min-width: 900px) and (min-height: 500px) {
+  .menu .book { --turn: -180deg; transform: translateX(calc((1 - var(--o, 0)) * -25%)); transition: none; }
+}
 
 /* ---------- combos ---------- */
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 290px)); gap: 20px; justify-content: center; width: 100%; margin-top: 8px; }
@@ -179,17 +229,52 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
 .price b { font: 1.9rem "Abril Fatface", Georgia, serif; color: var(--gold); margin-left: 6px; } .price s { opacity: 0.6; }
 @media (hover: hover) { .card:hover { transform: translateY(-6px); border-color: var(--gold); } }
 
+/* combos ek screen mein: tasveer bachi hui jagah leti hai, baaki sab screen ki height ke saath simatta hai.
+   (niche ke width wale rules se upar rehne ke liye #combos) */
+@media (min-height: 500px) {
+  /* header ke neeche ki jagah hi frame hai (Combos.jsx paas aane par section ko wahin bitha deta hai) */
+  #combos.screen { height: calc(100svh - var(--head)); min-height: 0; justify-content: center; padding: 8px 16px 14px; scroll-margin-top: var(--head); }
+  #combos > h2 { font-size: clamp(1.6rem, 5.5svh, 2.6rem); }
+  #combos > p { margin: 0 0 min(10px, 1svh); }
+  #combos .cards { flex: 1; min-height: 0; max-height: 780px; margin-top: 0; }
+  #combos .card { min-height: 0; }
+  #combos .shot { flex: 1 1 0; min-height: 0; background: radial-gradient(circle at 50% 40%, #7a2a1c, #24100b 75%); }
+  #combos .shot .food { position: absolute; top: 0; bottom: 0; left: 50%; translate: -50%; width: auto; max-width: 100%; height: 100%; background: none; }
+  #combos .body { flex: none; padding: clamp(6px, 1.4svh, 16px) 12px; }
+  #combos h3 { font-size: clamp(1rem, 2.6svh, 1.2rem); line-height: 1.2; }
+  #combos .body p { margin: 0 0 min(6px, 0.6svh); font-size: clamp(0.8rem, 2.3svh, 1rem); line-height: 1.3; }
+  #combos ul { flex: none; margin-bottom: min(8px, 0.8svh); font-size: clamp(0.72rem, 2.1svh, 0.85rem); min-height: calc(5 * (clamp(18px, 4.2svh, 34px) + 2 * min(3px, 0.3svh))); }
+  #combos li { padding: min(3px, 0.3svh) 0; }
+  #combos .food.thumb { width: clamp(18px, 4.2svh, 34px); height: clamp(18px, 4.2svh, 34px); }
+  #combos .price b { font-size: clamp(1.2rem, 3.8svh, 1.9rem); line-height: 1.2; }
+  #combos .btn { min-height: clamp(32px, 5.8svh, 44px); }
+}
+@media (min-height: 500px) and (min-width: 861px) {
+  #combos .cards { grid-template-columns: repeat(4, minmax(0, 290px)); grid-template-rows: minmax(0, 1fr); gap: clamp(10px, 1.4vw, 20px); }
+}
+@media (min-height: 500px) and (min-width: 861px) and (max-width: 1100px) {
+  #combos .btn { padding: 0 10px; font-size: 0.8rem; min-width: 34px; }
+}
+
 /* ---------- cart box ---------- */
 .boxwrap { flex: 1; display: flex; justify-content: center; perspective: 1200px; }
-.parcel { position: relative; width: min(420px, 85vw); aspect-ratio: 1; background: #141010; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px #0009; }
-.inside { position: absolute; inset: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-content: center; justify-content: center; }
-.tub { position: relative; width: 92px; height: 92px; animation: drop 0.45s var(--ease); }
-.many { gap: 6px; } .many .tub { width: 18%; height: auto; aspect-ratio: 1; }
-.tub .food { width: 100%; height: 100%; aspect-ratio: 1; }
+.parcel { position: relative; width: min(440px, 92vw); min-height: min(420px, 85vw); display: flex; flex-direction: column; justify-content: center; background: #141010; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px #0009; }
+/* dibbe ke khaane: tasveer, naam, ginti aur daam */
+.inside { display: grid; grid-template-columns: repeat(var(--mcols), minmax(0, 170px)); gap: 10px; justify-content: center; align-content: center; padding: 14px; }
+.tub { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; padding: 6px; border-radius: 14px; background: linear-gradient(#33180f, #1f0f0a); border: 1px solid #e8c37a44; box-shadow: 0 8px 18px #0007; text-align: center; animation: drop 0.45s var(--ease); }
+.tub .food { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; }
 .tub .hold { font-size: 0.65rem; }
-.tub > b { position: absolute; right: -6px; top: -6px; background: var(--cream); color: #221a12; border-radius: 99px; padding: 1px 7px; font-size: 0.8rem; }
+.tub .name { max-width: 100%; color: var(--cream); font: 0.85rem/1.2 "Abril Fatface", Georgia, serif; }
+.tub small { color: var(--gold); font-size: 0.75rem; line-height: 1; }
+.step { display: flex; align-items: center; gap: 2px; border: 1px solid #e8c37a66; border-radius: 99px; color: var(--cream); }
+.step button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.step button:hover { background: #e8c37a33; }
+.step b { min-width: 18px; font-size: 0.85rem; }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; color: var(--cream); }
 @keyframes drop { from { transform: translateY(-40px); opacity: 0; } }
 /* band karte waqt kram: dhakkan, phir patti, phir seal. Kholte waqt turant */
+/* ye sirf sajawat hain: adrishya hone par bhi click na rokein (khula dhakkan dibbe ke bahar tak jaata hai) */
+.lid, .band, .seal { pointer-events: none; }
 .lid { position: absolute; inset: 0; display: grid; place-items: center; background: #1c1616; color: var(--gold); border-radius: 16px; font: 2rem "Abril Fatface", Georgia, serif; transform-origin: top; transform: rotateX(105deg); opacity: 0; transition: transform 0.6s var(--ease), opacity 0.4s; }
 .band { position: absolute; top: 62%; left: -8px; right: -8px; height: 54px; background: #c8a25c; transform: scaleX(0); transition: transform 0.25s; }
 .seal { position: absolute; top: calc(62% - 18px); left: calc(50% - 45px); width: 90px; height: 90px; border-radius: 50%; background: #9c1f1f; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; opacity: 0; transform: scale(1.8); transition: opacity 0.2s, transform 0.2s; }
@@ -201,8 +286,35 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
 .bill h3 { font-size: 1.5rem; text-align: right; }
 .error { color: #a11; opacity: 1; }
 
+/* order: chaudi screen par dibba aur form header ke neeche ek hi frame mein */
+@media (max-width: 860px) { #box .parcel, #box .bill { width: min(440px, 100%); } #box .boxwrap { width: 100%; } }
+.bill .btn:not(.on) { border-color: #3a281866; }
+@media (min-width: 861px) and (min-height: 500px) {
+  #box.screen { height: calc(100svh - var(--head)); min-height: 0; justify-content: center; gap: 3vw; padding: 12px 16px; scroll-margin-top: var(--head); }
+  /* dibba aur form dono ek hi naap ke */
+  #box .boxwrap, #box .bill { flex: none; width: min(460px, 40vw); height: min(510px, 90%); }
+  #box .parcel { width: 100%; height: 100%; min-height: 0; container-type: size; }
+  /* khaane dibbe ke naap se bante hain, isliye scroll ki zaroorat nahi */
+  #box .inside { position: absolute; inset: 0; grid-template-columns: repeat(var(--cols), minmax(0, 180px)); grid-auto-rows: min(230px, (100cqh - 28px - (var(--rows) - 1) * 10px) / var(--rows)); }
+  #box .tub { gap: min(4px, 0.5svh); }
+  #box .tub .food { flex: 1; min-height: 0; aspect-ratio: auto; }
+  #box .tub .name { flex: none; font-size: clamp(0.72rem, 2.2svh, 0.95rem); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #box .tub .step, #box .tub small { flex: none; }
+  #box .step button { width: clamp(22px, 4.2svh, 30px); height: clamp(22px, 4.2svh, 30px); }
+  #box .bill { justify-content: center; gap: min(8px, 1.1svh); padding: clamp(12px, 2.6svh, 22px); }
+  #box .bill h2 { font-size: clamp(1.5rem, 5svh, 2.4rem); }
+  #box .bill h3 { font-size: clamp(1.2rem, 3.6svh, 1.5rem); text-align: center; }
+  #box .bill input, #box .bill select, #box .bill .btn { min-height: clamp(32px, 6.2svh, 44px); }
+  #box .bill p { margin: 0; font-size: 0.85rem; }
+}
+
 /* ---------- offers ---------- */
-.offers { position: relative; }
+.offers-stage { position: relative; }
+/* section ruka rehta hai, har 70svh scroll par agla offer */
+@media (min-width: 861px) and (min-height: 560px), (max-width: 860px) and (min-height: 620px) {
+  .offers { height: calc(100svh + (var(--slides) - 1) * 70svh); }
+  .offers-stage { position: sticky; top: 0; height: 100svh; }
+}
 .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .poster { flex: 0 0 100%; scroll-snap-align: start; overflow: hidden; padding: 0; text-align: left; background: radial-gradient(circle at 70% 52%, color-mix(in srgb, var(--tone), white 8%), var(--tone) 45%, color-mix(in srgb, var(--tone), black 55%)); }
 .word { position: absolute; left: 5vw; top: 16%; font-size: min(17vw, calc(105vw / var(--len))); line-height: 1; color: #fbdc9f; text-shadow: 0 14px 30px #0006; white-space: nowrap; }
@@ -215,16 +327,21 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
 .food.hero .pic.photo img { border-radius: 50%; }
 .seal-price { position: absolute; left: 2%; bottom: 6%; width: 150px; height: 150px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 2.4rem "Abril Fatface", Georgia, serif; background: radial-gradient(circle at 35% 30%, #e59a5e, #8c3d14 75%); border: 5px double #ffd9a8; box-shadow: 0 16px 30px #0008; transform: rotate(-8deg); }
 .seal-price small { font: 700 0.8rem "Inter Variable", system-ui, sans-serif; text-transform: uppercase; }
-.offers > .tabs { bottom: 14px; }
+.offers-stage > .tabs { bottom: 14px; }
 
 /* ---------- footer ---------- */
-.last { overflow: hidden; align-items: center; justify-content: center; }
-.bed { position: absolute; width: max(125vw, 125svh); height: max(125vw, 125svh); left: 50%; top: 50%; translate: -50% -50%; object-fit: contain; animation: turn 160s linear infinite; opacity: 0.75; }
+/* beech wali ring hamesha poori dikhe: header ke neeche ki height aur screen ki chaudai, jo kam ho usse naap.
+   tray.webp mein ring 35.5% aur uske andar ka gola 27% hai; saara text usi gole ke naap se chalta hai */
+.screen.last { --space: calc(100svh - var(--head)); --bed: min((var(--space) - 28px) / 0.355, (100vw - 8px) / 0.355); --hole: calc(var(--bed) * 0.27); height: 100svh; min-height: 0; padding: var(--head) 0 0; overflow: hidden; align-items: center; justify-content: center; }
+.bed { position: absolute; width: var(--bed); height: var(--bed); max-width: none; left: 50%; top: calc(var(--head) + var(--space) / 2); translate: -50% -50%; animation: turn 160s linear infinite; opacity: 0.75; }
 .paused .bed { animation-play-state: paused; }
 @keyframes turn { to { rotate: 360deg; } }
-.over { position: relative; padding: 48px 40px; background: radial-gradient(closest-side, #0d0908f7 68%, #0d090800); }
-.over nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 16px; }
-.over nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--gold); }
+.over { position: relative; flex: none; width: var(--hole); height: var(--hole); display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(closest-side, #0d0908f7 88%, #0d090800); }
+.over .big { font-size: calc(var(--hole) * 0.15); line-height: 1.1; white-space: nowrap; margin: 0; }
+.over p { margin: 0; font-size: clamp(11px, var(--hole) * 0.042, 18px); line-height: 1.6; }
+.over .btn { min-height: clamp(30px, var(--hole) * 0.11, 48px); margin-top: calc(var(--hole) * 0.02); font-size: clamp(12px, var(--hole) * 0.038, 16px); }
+.over nav { display: flex; justify-content: center; gap: 0 calc(var(--hole) * 0.032); margin-top: calc(var(--hole) * 0.02); font-size: clamp(11px, var(--hole) * 0.038, 17px); }
+.over nav a { min-height: clamp(28px, var(--hole) * 0.1, 44px); display: inline-flex; align-items: center; color: var(--gold); }
 .glow { text-shadow: 0 0 20px #ff5a1f99, 0 0 50px #ff3b0066; }
 
 /* ---------- intro ---------- */
@@ -262,12 +379,7 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   .tabs { inset-inline: 10px; justify-content: center; gap: 0 10px; bottom: 10px; }
   .tabs button { font-size: 0.85rem; padding: 0 2px; }
   .arrows { display: none; }
-  .menu { padding-inline: 10px; }
-  .page { padding: 14px 12px 6px; }
   .chips .btn { padding: 0 12px; }
-  .dishes { grid-template-columns: 1fr; }
-  .dishes li { grid-template-columns: 92px minmax(0, 1fr); }
-  .open .cover { transform: rotateY(-108deg); }
   .cards { display: flex; overflow-x: auto; justify-content: flex-start; scroll-snap-type: x mandatory; padding: 4px; }
   .card { flex: 0 0 82%; scroll-snap-align: center; }
   .bill { width: 100%; max-width: 440px; }
@@ -278,16 +390,12 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   .promo { left: 20px; right: 20px; top: auto; bottom: 100px; max-width: none; text-align: center; }
   .promo p { display: none; } .promo .actions { justify-content: center; }
   .seal-price { width: 96px; height: 96px; font-size: 1.5rem; left: 6%; bottom: 0; }
-  .offers > .tabs { bottom: 10px; }
+  .offers-stage > .tabs { bottom: 10px; }
 }
 @media (min-width: 521px) and (max-width: 860px) { .card { flex: 0 0 48%; } }
 @media (max-width: 520px) {
   .chips { gap: 5px; flex-wrap: nowrap; }
-  .page .chips .btn { padding: 0 10px; font-size: 0.8rem; white-space: nowrap; }
-  .buy .btn { padding: 0 12px; font-size: 0.8rem; }
-  .buy .row { gap: 4px; }
-  .over { padding-inline: 8px; }
-  .over nav { gap: 0 14px; font-size: 0.9rem; }
+  .page .chips .btn { padding: 0 9px; font-size: 0.78rem; white-space: nowrap; }
 }
 
 /* ---------- khadi screen: naam upar, neeche handi ---------- */
@@ -322,14 +430,6 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   #table .side { width: 300px; max-height: 100%; }
   #table .side h2 { font-size: 1.4rem; }
   #table .side p { display: none; }
-  .menu { padding-block: calc(var(--head) + 6px) 8px; }
-  .book { min-height: 0; height: calc(100svh - var(--head) - 14px); }
-  .page { padding: 8px 12px 0; }
-  .heading { display: none; }
-  .dishes { grid-template-columns: 1fr 1fr; }
-  .dishes li { grid-template-columns: 76px minmax(0, 1fr); }
-  .dishes p { display: none; }
-  .close { min-height: 34px; }
   .layers { --word: 14svh; --w: min(46vw, (100svh - var(--head) - 30px) * 1.35); }
   .layers .pot { bottom: 8px; }
   .words { left: 16px; top: calc(var(--head) + 8px); }
@@ -340,7 +440,7 @@ header nav a:hover, header nav a.here { color: var(--gold); border-color: var(--
   .plate { left: auto; right: 3vw; top: calc(var(--head) + 8px); bottom: auto; margin: 0; width: min(44vw, 96svh); }
   .promo { left: 3vw; right: auto; top: 46%; bottom: auto; max-width: 42vw; text-align: left; }
   .promo p { display: none; } .promo .actions { justify-content: flex-start; }
-  .offers > .tabs { bottom: 4px; }
+  .offers-stage > .tabs { bottom: 4px; }
 }
 
 /* ---------- reduced motion ---------- */

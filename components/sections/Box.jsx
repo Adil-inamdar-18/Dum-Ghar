@@ -2,15 +2,20 @@
 import { useEffect, useState } from "react";
 import { brand, catalog, totalOf } from "../../lib/dishes";
 import { useOrder } from "../../lib/store";
-import AddButton from "../AddButton";
 import Food from "../Food";
+import { useSettle } from "../../lib/hooks";
 
 export default function Box() {
-  const { items, clear } = useOrder();
+  const section = useSettle();
+  const { items, clear, add, remove } = useOrder();
   const [form, setForm] = useState({ name: "", phone: "", address: "", way: "delivery", heat: "Medium" });
   const [sealed, setSealed] = useState(false);
   const [error, setError] = useState("");
   const rows = Object.entries(items);
+  // jitni dishes, utne khaane: dibbe mein hamesha sab samaa jaayein
+  const n = rows.length;
+  const cols = n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5;
+  const grid = { "--cols": cols, "--mcols": Math.min(cols, 3), "--rows": Math.ceil(n / cols) || 1 };
   // order badla to box phir khul jaye
   useEffect(() => setSealed(false), [items]);
   const field = (key) => ({ value: form[key], disabled: sealed, onChange: (e) => setForm({ ...form, [key]: e.target.value }) });
@@ -30,14 +35,24 @@ export default function Box() {
   };
 
   return (
-    <section id="box" className="screen auto green split">
+    <section ref={section} id="box" className="screen auto green split">
       <div className="boxwrap">
         <div className={`parcel ${sealed ? "sealed" : ""}`}>
-          <div className={`inside ${rows.length > 6 ? "many" : ""}`}>
+          <ul className="inside" style={grid} inert={sealed}>
             {rows.map(([id, q]) => (
-              <span key={id} className="tub"><Food id={id} /><b>{q}×</b></span>
+              <li key={id} className="tub">
+                <Food id={id} />
+                <span className="name">{catalog[id].name}</span>
+                <div className="step">
+                  <button type="button" aria-label={`${catalog[id].name} ek kam karo`} onClick={() => remove(id)}>−</button>
+                  <b>{q}</b>
+                  <button type="button" aria-label={`${catalog[id].name} add karo`} onClick={() => add(id)}>+</button>
+                </div>
+                <small>₹{catalog[id].price * q}</small>
+              </li>
             ))}
-          </div>
+          </ul>
+          {!n && <p className="empty">Dibba khali hai. Kuch add karo.</p>}
           <div className="lid">{brand.name}</div>
           <div className="band" />
           <div className="seal">SEALED</div>
@@ -45,16 +60,6 @@ export default function Box() {
       </div>
       <form className="bill" onSubmit={seal} noValidate>
         <h2>Your order</h2>
-        {!rows.length && <p>Kuch nahi chuna abhi.</p>}
-        <ul className="list">
-          {rows.map(([id, q]) => (
-            <li key={id}>
-              <Food id={id} className="thumb" />
-              <span>{catalog[id].name}<small>₹{catalog[id].price} × {q}</small></span>
-              {!sealed && <AddButton id={id} label="+" />}
-            </li>
-          ))}
-        </ul>
         <h3>Total: ₹{totalOf(items)}</h3>
         <input placeholder="Naam" aria-label="Naam" autoComplete="name" {...field("name")} />
         <input placeholder="Phone" aria-label="Phone" type="tel" inputMode="numeric" autoComplete="tel" maxLength={10} {...field("phone")} />

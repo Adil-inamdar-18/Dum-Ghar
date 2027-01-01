@@ -56,7 +56,8 @@ const GENTLE = 0.9; // dish add ya remove hone par
 
 export default function Table() {
   const items = useOrder((s) => s.items);
-  const onTable = Object.keys(items);
+  // table par sirf asli dishes aati hain: combo apni dishes mein khulta hai, offer apni base dish banta hai
+  const onTable = [...new Set(Object.keys(items).flatMap((id) => catalog[id].parts ?? catalog[id].base ?? id))];
   // turn radian mein hai, isliye dishes kam-zyada hone se drag ki speed nahi badalti
   const step = TAU / (onTable.length > 1 ? onTable.length : 6);
   const snap = (v) => Math.round(v / step) * step;
