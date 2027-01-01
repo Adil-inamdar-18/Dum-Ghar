@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { brand, totalOf } from "../lib/dishes";
 import { useOrder } from "../lib/store";
+import Glide from "./fx/Glide";
+import Roll from "./fx/Roll";
 
 const links = [["table", "Table"], ["menu", "Menu"], ["combos", "Combos"], ["offers", "Offers"]];
 
@@ -20,17 +22,25 @@ export default function Header() {
     links.forEach(([id]) => io.observe(document.getElementById(id)));
     return () => io.disconnect();
   }, []);
+  // sabse upar header hero mein ghula rehta hai
+  const [top, setTop] = useState(true);
+  useEffect(() => {
+    const check = () => setTop(window.scrollY < 40);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
   const items = useOrder((s) => s.items);
   const count = Object.values(items).reduce((a, b) => a + b, 0);
   return (
-    <header>
+    <header className={top ? "top" : ""}>
       <a href="#fire"><strong>{brand.name}</strong></a>
-      <nav>
+      <Glide as="nav">
         {links.map(([id, label]) => (
           <a key={id} href={`#${id}`} className={here === id ? "here" : ""}>{label}</a>
         ))}
-      </nav>
-      <a className="btn on" href="#box">{count} {count === 1 ? "item" : "items"} · ₹{totalOf(items)}</a>
+      </Glide>
+      <a className="btn on" href="#box" data-magnetic><span><Roll value={count} /> {count === 1 ? "item" : "items"} · ₹<Roll value={totalOf(items)} /></span></a>
     </header>
   );
 }

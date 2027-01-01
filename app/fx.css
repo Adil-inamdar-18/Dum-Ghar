@@ -1,0 +1,522 @@
+/* Motion aur cinematic layer. globals.css ke baad load hota hai. Ek hi timing: 0.45s var(--ease) */
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- tab pill glide ---------- */
+.glide::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--gw, 0);
+    height: var(--gh, 0);
+    translate: var(--gx, 0) var(--gy, 0);
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 99px;
+    transition: translate 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s;
+}
+
+.glide[data-glide="on"]::before {
+    opacity: 1;
+}
+
+header nav.glide {
+    position: relative;
+}
+
+header nav.glide::before {
+    height: 2px;
+    translate: var(--gx, 0) calc(var(--gy, 0px) + var(--gh, 0px) - 2px);
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+header nav.glide a.here {
+    border-color: transparent;
+}
+
+.tabs.glide::before {
+    background: #fff4e01c;
+    box-shadow: inset 0 -2px 0 #f0a84a;
+    border-radius: 12px;
+}
+
+.tabs.glide {
+    gap: 4px 14px;
+}
+
+.tabs.glide button {
+    position: relative;
+    padding: 0 12px;
+    border-bottom-color: transparent;
+}
+
+.tabs.glide button.on {
+    border-color: transparent;
+}
+
+.chips.glide {
+    position: relative;
+}
+
+.chips.glide::before {
+    background: var(--ink);
+}
+
+.page .chips.glide .btn {
+    position: relative;
+    transition: color 0.3s;
+}
+
+.page .chips.glide .btn.on {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* ---------- delivery toggle aur teekha ---------- */
+.segment {
+    position: relative;
+    display: flex;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid #3a281855;
+    border-radius: 99px;
+    background: #fff;
+    flex: none;
+}
+
+.segment::before {
+    background: var(--ink);
+}
+
+.segment button {
+    position: relative;
+    flex: 1;
+    min-height: 36px;
+    border: 0;
+    background: none;
+    color: #221a12;
+    font: 500 0.88rem "Inter Variable", system-ui, sans-serif;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.segment button[aria-pressed="true"] {
+    color: var(--cream);
+}
+
+.segment button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.segment button[aria-pressed="true"]:disabled {
+    opacity: 1;
+}
+
+/* squash aur stretch: chalte waqt lamba, pahunch kar dabta hai. a/b se animation dobara shuru hoti hai */
+.segment.sq-a::before {
+    animation: squash-a 0.5s var(--ease);
+}
+
+.segment.sq-b::before {
+    animation: squash-b 0.5s var(--ease);
+}
+
+@keyframes squash-a {
+    40% {
+        scale: 1.18 0.78;
+    }
+
+    72% {
+        scale: 0.94 1.07;
+    }
+}
+
+@keyframes squash-b {
+    40% {
+        scale: 1.18 0.78;
+    }
+
+    72% {
+        scale: 0.94 1.07;
+    }
+}
+
+@media (min-width: 861px) and (min-height: 500px) {
+    #box .segment button {
+        min-height: clamp(26px, 5.2svh, 36px);
+    }
+}
+
+/* ---------- rolling price ---------- */
+.roll {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
+.roll>[aria-hidden] {
+    display: inline-flex;
+    line-height: 1;
+    vertical-align: bottom;
+}
+
+.roll .digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+}
+
+.roll .digit>span {
+    display: block;
+    transition: transform 0.55s var(--ease);
+}
+
+.roll i {
+    display: block;
+    height: 1em;
+    font-style: normal;
+}
+
+/* ---------- button to progress, hold to confirm ---------- */
+.progress-btn,
+.hold-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.progress-btn::after,
+.hold-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #9c4a24, #c8742f);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.progress-btn.busy {
+    cursor: progress;
+}
+
+.progress-btn.busy::after {
+    animation: fill 1.1s cubic-bezier(0.4, 0.1, 0.3, 1) forwards;
+}
+
+.hold-btn {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.hold-btn::after {
+    transition: transform 0.25s var(--ease);
+}
+
+.hold-btn.holding::after {
+    transform: scaleX(1);
+    transition: transform var(--hold-time) linear;
+}
+
+@keyframes fill {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ---------- magnetic aur velocity tilt ---------- */
+.hero-fire .actions .btn,
+[data-magnetic] {
+    transition: translate 0.35s var(--ease), transform 0.25s var(--ease), background-color 0.25s, box-shadow 0.25s;
+}
+
+@media (hover: hover) {
+    #combos .card {
+        transition: transform 0.5s var(--ease), border-color 0.35s;
+    }
+
+    #combos .card:hover {
+        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+    }
+}
+
+/* ---------- skeleton se tasveer ---------- */
+.pic img {
+    opacity: 0;
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.pic.ready img {
+    opacity: 1;
+}
+
+.food:not(.spread) .pic:not(.ready)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, #ffd9a024 50%, transparent 70%) 0 0 / 250% 100%;
+    animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 120% 0;
+    }
+
+    to {
+        background-position: -40% 0;
+    }
+}
+
+/* ---------- full bleed hero: upar par header hero mein ghula hua ---------- */
+header {
+    transition: background-color 0.45s, border-color 0.45s;
+}
+
+header.top {
+    background: linear-gradient(#050b09cc, #050b0900);
+    border-color: transparent;
+    backdrop-filter: none;
+}
+
+/* ---------- type scene ke andar: handiyon ke peeche bada naam ---------- */
+.scene-word {
+    position: absolute;
+    right: 3vw;
+    top: calc(var(--head) + 1svh);
+    font: 400 min(19vw, 34svh)/1 "Abril Fatface", Georgia, serif;
+    color: transparent;
+    background: linear-gradient(#ffd9a047, #ffd9a000 82%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    animation: word-in 0.9s var(--ease);
+}
+
+@keyframes word-in {
+    from {
+        opacity: 0;
+        translate: 4vw 0;
+    }
+}
+
+@media (max-width: 860px) {
+    .scene-word {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28vw;
+    }
+}
+
+/* ---------- depth of field: door ke masale dhundhle ---------- */
+.sprinkle span:nth-child(2) img,
+.sprinkle span:nth-child(5) img {
+    filter: blur(3px) drop-shadow(0 14px 10px #0006);
+}
+
+.hero-fire .sprinkle span:nth-child(2) img,
+.hero-fire .sprinkle span:nth-child(5) img {
+    filter: brightness(0.6) blur(3px);
+}
+
+/* ---------- low-key roshni: upar se ek narm spotlight, kinare gehre ---------- */
+#combos::before,
+#box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 55% 60% at 50% 12%, #ffd39a1a, transparent 70%), radial-gradient(ellipse 100% 90% at 50% 45%, transparent 55%, #0000008c 100%);
+}
+
+#combos>*,
+#box>* {
+    position: relative;
+}
+
+/* ---------- scroll camera: sirf CSS scroll timeline, koi JS nahi ---------- */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-fire {
+            view-timeline: --hero block;
+        }
+
+        .hero-fire .ring,
+        .hero-fire .scene-word,
+        .hero-fire .copy {
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: --hero;
+            animation-range: exit 0% exit 90%;
+        }
+
+        /* hero chhodte waqt camera handiyon mein ghusta hai */
+        .hero-fire .ring {
+            animation-name: push-in;
+        }
+
+        .hero-fire .copy {
+            animation-name: drift-up;
+        }
+
+        .hero-fire .scene-word {
+            animation: word-in 0.9s var(--ease), sink linear both;
+            animation-timeline: auto, --hero;
+            animation-range: normal, exit 0% exit 90%;
+        }
+
+        #combos {
+            view-timeline: --combos block;
+        }
+
+        #combos .card {
+            animation: rise linear backwards;
+            animation-timeline: --combos;
+            animation-range: entry 25% entry 95%;
+        }
+
+        #combos .card:nth-child(2) {
+            animation-range: entry 32% entry 100%;
+        }
+
+        #combos .card:nth-child(3) {
+            animation-range: entry 39% cover 42%;
+        }
+
+        #combos .card:nth-child(4) {
+            animation-range: entry 46% cover 46%;
+        }
+
+        #table,
+        #box {
+            view-timeline: --scene block;
+        }
+
+        #table>.stage,
+        #box>.boxwrap {
+            animation: dolly linear backwards;
+            animation-timeline: --scene;
+            animation-range: entry 10% cover 45%;
+        }
+
+        .screen.last {
+            view-timeline: --last block;
+        }
+
+        .bed {
+            animation: turn 160s linear infinite, pull-back linear both;
+            animation-timeline: auto, --last;
+            animation-range: normal, entry 0% entry 100%;
+        }
+    }
+}
+
+@keyframes push-in {
+    to {
+        scale: 1.14;
+        translate: -3% 4%;
+        opacity: 0.45;
+    }
+}
+
+@keyframes drift-up {
+    to {
+        translate: 0 -9svh;
+        opacity: 0;
+    }
+}
+
+@keyframes sink {
+    to {
+        translate: 0 18svh;
+    }
+}
+
+@keyframes rise {
+    from {
+        translate: 0 60px;
+        opacity: 0.2;
+    }
+}
+
+@keyframes dolly {
+    from {
+        scale: 0.88;
+        opacity: 0.3;
+    }
+}
+
+@keyframes pull-back {
+    from {
+        scale: 1.35;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .glide::before,
+    .roll .digit>span,
+    .pic img {
+        transition: none;
+    }
+
+    .segment::before,
+    .scene-word,
+    .pic::before {
+        animation: none !important;
+    }
+}
+
+/* phone landscape: dibba aur form side by side screen ke andar (pehle form bahar nikal jaata tha) */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 860px) {
+    #box .boxwrap {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    #box .parcel {
+        width: 100%;
+        min-height: 300px;
+    }
+
+    #box .bill {
+        flex: 0 0 46%;
+        width: auto;
+    }
+}
+
+/* chhote phone par saare tabs ek hi line mein */
+@media (max-width: 520px) {
+    .tabs.glide {
+        gap: 0;
+    }
+
+    .tabs.glide button {
+        padding: 0 8px;
+        min-width: 44px;
+        font-size: 0.92rem;
+    }
+
+    .hero-fire .tabs,
+    .offers-stage>.tabs {
+        left: 8px;
+        right: 8px;
+        justify-content: center;
+    }
+}

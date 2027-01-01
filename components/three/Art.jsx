@@ -24,13 +24,19 @@ function useArt(name) {
   return tex;
 }
 
+// soft.value > 0 ho to tasveer chhote mipmap se padhi jaati hai: sasta depth of field
+function addSoftness(shader) {
+  shader.uniforms.soft = this.userData.soft;
+  shader.fragmentShader = "uniform float soft;\n" + shader.fragmentShader.replace("#include <map_fragment>", "diffuseColor *= texture2D( map, vMapUv, soft );");
+}
+
 // Camera ki taraf dekhta hua dish
 function DishSprite({ name, width, position }) {
   const tex = useArt(name);
   const h = width * (tex.image.height / tex.image.width);
   return (
     <sprite position={position} scale={[width, h, 1]}>
-      <spriteMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} />
+      <spriteMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} userData={{ soft: { value: 0 } }} onBeforeCompile={addSoftness} />
     </sprite>
   );
 }

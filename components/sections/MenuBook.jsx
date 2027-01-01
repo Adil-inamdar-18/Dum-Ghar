@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { brand, dishes, sides, sweets } from "../../lib/dishes";
 import AddButton from "../AddButton";
 import Food from "../Food";
+import Glide from "../fx/Glide";
 import { useSmoothScroll } from "../../lib/hooks";
 
 const chapters = [
@@ -92,11 +93,11 @@ export default function MenuBook() {
 
   const head = (
     <div className="intro-row">
-      <div className="chips" role="tablist" aria-label="Menu categories">
+      <Glide className="chips" role="tablist" aria-label="Menu categories">
         {chapters.map((c, i) => (
           <button key={c.title} role="tab" aria-selected={i === page} className={`btn ink ${i === page ? "on" : ""}`} onClick={() => setPage(i)}>{c.title}</button>
         ))}
-      </div>
+      </Glide>
       <div className="heading">
         <h2>{title}</h2>
         <p>{note}</p>

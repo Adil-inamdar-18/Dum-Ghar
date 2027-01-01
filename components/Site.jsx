@@ -1,4 +1,6 @@
 "use client";
+import { useEffect } from "react";
+import { pointerFx } from "../lib/fx";
 import Intro from "./Intro";
 import Header from "./Header";
 import Fire from "./sections/Fire";
@@ -11,6 +13,7 @@ import Offers from "./sections/Offers";
 import Last from "./sections/Last";
 
 export default function Site() {
+  useEffect(pointerFx, []);
   return (
     <>
       <Intro />

@@ -6,6 +6,7 @@ import { parallax } from "../../lib/parallax";
 import AddButton from "../AddButton";
 import Food from "../Food";
 import Sprinkle from "../Sprinkle";
+import Glide from "../fx/Glide";
 
 const title = (w) => w[0] + w.slice(1).toLowerCase();
 
@@ -65,9 +66,9 @@ export default function Offers() {
             );
           })}
         </div>
-        <div className="tabs">
+        <Glide className="tabs">
           {offers.map((o, i) => <button key={o.id} className={i === active ? "on" : ""} onClick={() => show(i)}>{title(o.word)}</button>)}
-        </div>
+        </Glide>
       </div>
     </section>
   );

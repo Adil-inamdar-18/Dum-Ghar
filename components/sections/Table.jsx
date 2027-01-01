@@ -1,15 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { catalog, single } from "../../lib/dishes";
 import { useOrder } from "../../lib/store";
 import { useSpin } from "../../lib/useSpin";
 import Stage from "../three/Stage";
 import { Dish, Floor } from "../three/Art";
+import { Shine, Wood } from "../three/Wood";
 import AddButton from "../AddButton";
 import Food from "../Food";
 import { ease } from "../../lib/motion";
-import { reducedMotion } from "../../lib/hooks";
+import { reducedMotion, useSettle } from "../../lib/hooks";
 
 // constant, warna har re-render par dish wapas upar chali jaati
 const START = [0, 6, 4];
@@ -49,6 +50,17 @@ function Spinner({ turn, limit, children }) {
   return <group ref={ref}>{children}</group>;
 }
 
+// patli screen par poori table dikhe, kinare na katein
+function Fit() {
+  const { camera, size, invalidate } = useThree();
+  useEffect(() => {
+    camera.zoom = Math.min(1, size.width / size.height / 1.2);
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, size, invalidate]);
+  return null;
+}
+
 // onTurn dene se drag chhodne par dish par aakar rukta hai
 const noop = () => {};
 const DRAG = 2.4; // haath se ghumate waqt
@@ -56,6 +68,7 @@ const GENTLE = 0.9; // dish add ya remove hone par
 
 export default function Table() {
   const items = useOrder((s) => s.items);
+  const section = useSettle();
   // table par sirf asli dishes aati hain: combo apni dishes mein khulta hai, offer apni base dish banta hai
   const onTable = [...new Set(Object.keys(items).flatMap((id) => catalog[id].parts ?? catalog[id].base ?? id))];
   // turn radian mein hai, isliye dishes kam-zyada hone se drag ki speed nahi badalti
@@ -90,16 +103,22 @@ export default function Table() {
   const size = Math.min(2.5, 14 / Math.max(onTable.length, 4));
 
   return (
-    <section id="table" className="screen split wood">
-      <Stage className="stage grab" camera={[0, 6, 6.2]} look={[0, 0, 0.45]} {...handlers} onPointerDown={(e) => { limit.current = DRAG; handlers.onPointerDown(e); }}>
+    <section id="table" ref={section} className="screen split wood">
+      <Stage className="stage grab" camera={[0, 6.9, 7.6]} look={[0, -0.1, 0.35]} {...handlers} onPointerDown={(e) => { limit.current = DRAG; handlers.onPointerDown(e); }}>
+        <Fit />
+        {/* parchhai aur chamak ghoomti nahi: roshni ek hi taraf se aati hai */}
+        <Shine kind="shadow" size={9.4} position={[0.1, -0.62, 0.2]} order={-6} />
         <Spinner turn={turn} limit={limit}>
+          <Wood />
           <Floor name="wood" size={7.2} />
           {onTable.map((id, i) => (
             <Flying key={id} to={spot(i)}>
+              <Shine kind="contact" size={size * 1.12} position={[0, 0.015 - spot(i)[1], 0]} order={-0.5} />
               <Dish name={id} width={size} position={[0, 0, 0]} />
             </Flying>
           ))}
         </Spinner>
+        <Shine kind="light" size={6.6} position={[-0.9, 0.008, -1.1]} order={-0.8} />
       </Stage>
       <div className="arrows left">
         <button aria-label="Table baayein ghumao" onClick={() => nudge(-1)}>‹</button>
@@ -108,7 +127,7 @@ export default function Table() {
       <div className="side">
         <h2>Set your table</h2>
         <p>{onTable.length ? "Table ko pakad kar ghumao." : "Abhi table khali hai. Kuch add karo."}</p>
-        <ul className="list">
+        <ul className="list menu">
           {single.map((d) => (
             <li key={d.id}>
               <Food id={d.id} className="thumb" />

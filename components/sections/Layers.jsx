@@ -3,6 +3,7 @@ import { Fragment, useRef, useState } from "react";
 import { useInView, useSmoothScroll } from "../../lib/hooks";
 import { parallax } from "../../lib/parallax";
 import Sprinkle from "../Sprinkle";
+import Glide from "../fx/Glide";
 
 const steps = [
   { word: "Handi", line: "Hathaude se bani tambe ki handi, andar se kalai ki hui." },
@@ -159,11 +160,11 @@ export default function Layers() {
             </div>
           )}
         </div>
-        <div className="tabs">
+        <Glide className="tabs">
           {steps.map((s, i) => (
             <button key={i} className={i === shown ? "on" : ""} onClick={() => jump(i)}>{s.word}</button>
           ))}
-        </div>
+        </Glide>
       </div>
     </section>
   );

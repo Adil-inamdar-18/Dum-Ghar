@@ -1,5 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Roll from "../fx/Roll";
+import Segment from "../fx/Segment";
+import HoldButton from "../fx/HoldButton";
 import { brand, catalog, totalOf } from "../../lib/dishes";
 import { useOrder } from "../../lib/store";
 import Food from "../Food";
@@ -11,23 +14,36 @@ export default function Box() {
   const [form, setForm] = useState({ name: "", phone: "", address: "", way: "delivery", heat: "Medium" });
   const [sealed, setSealed] = useState(false);
   const [error, setError] = useState("");
+  const [sealing, setSealing] = useState(false);
+  const timer = useRef(null);
   const rows = Object.entries(items);
   // jitni dishes, utne khaane: dibbe mein hamesha sab samaa jaayein
   const n = rows.length;
   const cols = n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5;
   const grid = { "--cols": cols, "--mcols": Math.min(cols, 3), "--rows": Math.ceil(n / cols) || 1 };
   // order badla to box phir khul jaye
-  useEffect(() => setSealed(false), [items]);
-  const field = (key) => ({ value: form[key], disabled: sealed, onChange: (e) => setForm({ ...form, [key]: e.target.value }) });
+  useEffect(() => {
+    clearTimeout(timer.current);
+    setSealing(false);
+    setSealed(false);
+  }, [items]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const field = (key) => ({ value: form[key], disabled: sealed || sealing, onChange: (e) => setForm({ ...form, [key]: e.target.value }) });
 
   const seal = (e) => {
     e.preventDefault();
+    if (sealing || sealed) return;
     if (!rows.length) return setError("Box khali hai. Pehle kuch add karo.");
     if (!form.name.trim()) return setError("Apna naam likho.");
     if (!/^\d{10}$/.test(form.phone)) return setError("10 digit ka phone number likho.");
     if (form.way === "delivery" && !form.address.trim()) return setError("Delivery address likho.");
     setError("");
-    setSealed(true);
+    // button pehle progress banta hai, phir dibba seal hota hai
+    setSealing(true);
+    timer.current = setTimeout(() => {
+      setSealing(false);
+      setSealed(true);
+    }, 1100);
   };
   const reset = () => {
     clear();
@@ -48,7 +64,7 @@ export default function Box() {
                   <b>{q}</b>
                   <button type="button" aria-label={`${catalog[id].name} add karo`} onClick={() => add(id)}>+</button>
                 </div>
-                <small>₹{catalog[id].price * q}</small>
+                <small>₹<Roll value={catalog[id].price * q} /></small>
               </li>
             ))}
           </ul>
@@ -60,27 +76,20 @@ export default function Box() {
       </div>
       <form className="bill" onSubmit={seal} noValidate>
         <h2>Your order</h2>
-        <h3>Total: ₹{totalOf(items)}</h3>
+        <h3>Total: ₹<Roll value={totalOf(items)} /></h3>
         <input placeholder="Naam" aria-label="Naam" autoComplete="name" {...field("name")} />
         <input placeholder="Phone" aria-label="Phone" type="tel" inputMode="numeric" autoComplete="tel" maxLength={10} {...field("phone")} />
-        <select aria-label="Delivery ya pickup" {...field("way")}>
-          <option value="delivery">Ghar par delivery</option>
-          <option value="pickup">Main pickup karunga/karungi</option>
-        </select>
+        <Segment label="Delivery ya pickup" value={form.way} disabled={sealed || sealing} onChange={(way) => setForm({ ...form, way })} options={[["delivery", "Ghar par delivery"], ["pickup", "Main pickup"]]} />
         {form.way === "delivery" && <input placeholder="Address" aria-label="Address" {...field("address")} />}
-        <select aria-label="Teekha" {...field("heat")}>
-          <option>Mild</option>
-          <option>Medium</option>
-          <option>Teekha</option>
-        </select>
+        <Segment label="Teekha" value={form.heat} disabled={sealed || sealing} onChange={(heat) => setForm({ ...form, heat })} options={["Mild", "Medium", "Teekha"].map((h) => [h, h])} />
         {error && <p role="alert" className="error">{error}</p>}
         {sealed ? (
           <>
             <p role="status"><b>Box seal ho gaya.</b></p>
-            <button type="button" className="btn ink on" onClick={reset}>Naya order</button>
+            <HoldButton className="btn ink on" onConfirm={reset}>Naya order (dabaye rakho)</HoldButton>
           </>
         ) : (
-          <button className="btn ink on">Seal my order</button>
+          <button className={`btn ink on progress-btn ${sealing ? "busy" : ""}`} aria-busy={sealing} data-magnetic><span>{sealing ? "Seal ho raha hai…" : "Seal my order"}</span></button>
         )}
         <small>Demo hai: koi order ya payment nahi hota.</small>
       </form>

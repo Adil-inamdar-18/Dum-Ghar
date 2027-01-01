@@ -6,7 +6,7 @@ export default function Last() {
   const [ref, seen] = useInView("0px");
   return (
     <footer ref={ref} className={`screen dark last ${seen ? "" : "paused"}`}>
-      <img className="bed" src="/art/tray.webp" alt="" loading="lazy" />
+      <img className="bed" src="/art/angeethi.webp" alt="" loading="lazy" />
       <div className="over">
         <h2 className="big glow">{brand.name}</h2>
         <p>{brand.tagline}</p>
