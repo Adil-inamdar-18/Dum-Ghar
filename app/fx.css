@@ -1,522 +1,384 @@
 /* Motion aur cinematic layer. globals.css ke baad load hota hai. Ek hi timing: 0.45s var(--ease) */
 
-.sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- tab pill glide ---------- */
-.glide::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: var(--gw, 0);
-    height: var(--gh, 0);
-    translate: var(--gx, 0) var(--gy, 0);
-    pointer-events: none;
-    opacity: 0;
-    border-radius: 99px;
-    transition: translate 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s;
-}
-
-.glide[data-glide="on"]::before {
-    opacity: 1;
-}
-
-header nav.glide {
-    position: relative;
-}
-
-header nav.glide::before {
-    height: 2px;
-    translate: var(--gx, 0) calc(var(--gy, 0px) + var(--gh, 0px) - 2px);
-    background: var(--gold);
-    border-radius: 2px;
-}
-
-header nav.glide a.here {
-    border-color: transparent;
-}
-
-.tabs.glide::before {
-    background: #fff4e01c;
-    box-shadow: inset 0 -2px 0 #f0a84a;
-    border-radius: 12px;
-}
-
-.tabs.glide {
-    gap: 4px 14px;
-}
-
-.tabs.glide button {
-    position: relative;
-    padding: 0 12px;
-    border-bottom-color: transparent;
-}
-
-.tabs.glide button.on {
-    border-color: transparent;
-}
-
-.chips.glide {
-    position: relative;
-}
-
-.chips.glide::before {
-    background: var(--ink);
-}
-
-.page .chips.glide .btn {
-    position: relative;
-    transition: color 0.3s;
-}
-
-.page .chips.glide .btn.on {
-    background: transparent;
-    border-color: transparent;
-}
+.glide::before { content: ""; position: absolute; left: 0; top: 0; width: var(--gw, 0); height: var(--gh, 0); translate: var(--gx, 0) var(--gy, 0); pointer-events: none; opacity: 0; border-radius: 99px; transition: translate 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s; }
+.glide[data-glide="on"]::before { opacity: 1; }
+header nav.glide { position: relative; }
+header nav.glide::before { height: 2px; translate: var(--gx, 0) calc(var(--gy, 0px) + var(--gh, 0px) - 2px); background: var(--gold); border-radius: 2px; }
+header nav.glide a.here { border-color: transparent; }
+.tabs.glide::before { background: #fff4e01c; box-shadow: inset 0 -2px 0 #f0a84a; border-radius: 12px; }
+.tabs.glide { gap: 4px 14px; }
+.tabs.glide button { position: relative; padding: 0 12px; border-bottom-color: transparent; }
+.tabs.glide button.on { border-color: transparent; }
+.chips.glide { position: relative; }
+.chips.glide::before { background: var(--ink); }
+.page .chips.glide .btn { position: relative; transition: color 0.3s; }
+.page .chips.glide .btn.on { background: transparent; border-color: transparent; }
 
 /* ---------- delivery toggle aur teekha ---------- */
-.segment {
-    position: relative;
-    display: flex;
-    padding: 3px;
-    gap: 2px;
-    border: 1px solid #3a281855;
-    border-radius: 99px;
-    background: #fff;
-    flex: none;
-}
-
-.segment::before {
-    background: var(--ink);
-}
-
-.segment button {
-    position: relative;
-    flex: 1;
-    min-height: 36px;
-    border: 0;
-    background: none;
-    color: #221a12;
-    font: 500 0.88rem "Inter Variable", system-ui, sans-serif;
-    border-radius: 99px;
-    cursor: pointer;
-    transition: color 0.3s;
-}
-
-.segment button[aria-pressed="true"] {
-    color: var(--cream);
-}
-
-.segment button:disabled {
-    cursor: default;
-    opacity: 0.6;
-}
-
-.segment button[aria-pressed="true"]:disabled {
-    opacity: 1;
-}
-
+.segment { position: relative; display: flex; padding: 3px; gap: 2px; border: 1px solid #3a281855; border-radius: 99px; background: #fff; flex: none; }
+.segment::before { background: var(--ink); }
+.segment button { position: relative; flex: 1; min-height: 36px; border: 0; background: none; color: #221a12; font: 500 0.88rem "Inter Variable", system-ui, sans-serif; border-radius: 99px; cursor: pointer; transition: color 0.3s; }
+.segment button[aria-pressed="true"] { color: var(--cream); }
+.segment button:disabled { cursor: default; opacity: 0.6; }
+.segment button[aria-pressed="true"]:disabled { opacity: 1; }
 /* squash aur stretch: chalte waqt lamba, pahunch kar dabta hai. a/b se animation dobara shuru hoti hai */
-.segment.sq-a::before {
-    animation: squash-a 0.5s var(--ease);
-}
-
-.segment.sq-b::before {
-    animation: squash-b 0.5s var(--ease);
-}
-
-@keyframes squash-a {
-    40% {
-        scale: 1.18 0.78;
-    }
-
-    72% {
-        scale: 0.94 1.07;
-    }
-}
-
-@keyframes squash-b {
-    40% {
-        scale: 1.18 0.78;
-    }
-
-    72% {
-        scale: 0.94 1.07;
-    }
-}
-
-@media (min-width: 861px) and (min-height: 500px) {
-    #box .segment button {
-        min-height: clamp(26px, 5.2svh, 36px);
-    }
-}
+.segment.sq-a::before { animation: squash-a 0.5s var(--ease); }
+.segment.sq-b::before { animation: squash-b 0.5s var(--ease); }
+@keyframes squash-a { 40% { scale: 1.18 0.78; } 72% { scale: 0.94 1.07; } }
+@keyframes squash-b { 40% { scale: 1.18 0.78; } 72% { scale: 0.94 1.07; } }
+@media (min-width: 861px) and (min-height: 500px) { #box .segment button { min-height: clamp(26px, 5.2svh, 36px); } }
 
 /* ---------- rolling price ---------- */
-.roll {
-    display: inline-block;
-    font-variant-numeric: tabular-nums;
-}
-
-.roll>[aria-hidden] {
-    display: inline-flex;
-    line-height: 1;
-    vertical-align: bottom;
-}
-
-.roll .digit {
-    display: inline-block;
-    height: 1em;
-    overflow: hidden;
-}
-
-.roll .digit>span {
-    display: block;
-    transition: transform 0.55s var(--ease);
-}
-
-.roll i {
-    display: block;
-    height: 1em;
-    font-style: normal;
-}
+.roll { display: inline-block; font-variant-numeric: tabular-nums; }
+.roll > [aria-hidden] { display: inline-flex; line-height: 1; vertical-align: bottom; }
+.roll .digit { display: inline-block; height: 1em; overflow: hidden; }
+.roll .digit > span { display: block; transition: transform 0.55s var(--ease); }
+.roll i { display: block; height: 1em; font-style: normal; }
 
 /* ---------- button to progress, hold to confirm ---------- */
-.progress-btn,
-.hold-btn {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.progress-btn::after,
-.hold-btn::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(90deg, #9c4a24, #c8742f);
-    transform: scaleX(0);
-    transform-origin: left;
-}
-
-.progress-btn.busy {
-    cursor: progress;
-}
-
-.progress-btn.busy::after {
-    animation: fill 1.1s cubic-bezier(0.4, 0.1, 0.3, 1) forwards;
-}
-
-.hold-btn {
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-}
-
-.hold-btn::after {
-    transition: transform 0.25s var(--ease);
-}
-
-.hold-btn.holding::after {
-    transform: scaleX(1);
-    transition: transform var(--hold-time) linear;
-}
-
-@keyframes fill {
-    to {
-        transform: scaleX(1);
-    }
-}
+.progress-btn, .hold-btn { position: relative; overflow: hidden; isolation: isolate; }
+.progress-btn::after, .hold-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #9c4a24, #c8742f); transform: scaleX(0); transform-origin: left; }
+.progress-btn.busy { cursor: progress; }
+.progress-btn.busy::after { animation: fill 1.1s cubic-bezier(0.4, 0.1, 0.3, 1) forwards; }
+.hold-btn { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hold-btn::after { transition: transform 0.25s var(--ease); }
+.hold-btn.holding::after { transform: scaleX(1); transition: transform var(--hold-time) linear; }
+@keyframes fill { to { transform: scaleX(1); } }
 
 /* ---------- magnetic aur velocity tilt ---------- */
-.hero-fire .actions .btn,
-[data-magnetic] {
-    transition: translate 0.35s var(--ease), transform 0.25s var(--ease), background-color 0.25s, box-shadow 0.25s;
-}
-
+.hero-fire .actions .btn, [data-magnetic] { transition: translate 0.35s var(--ease), transform 0.25s var(--ease), background-color 0.25s, box-shadow 0.25s; }
 @media (hover: hover) {
-    #combos .card {
-        transition: transform 0.5s var(--ease), border-color 0.35s;
-    }
-
-    #combos .card:hover {
-        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
-    }
+  #combos .card { transition: transform 0.5s var(--ease), border-color 0.35s; }
+  #combos .card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); }
 }
 
 /* ---------- skeleton se tasveer ---------- */
-.pic img {
-    opacity: 0;
-    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-}
-
-.pic.ready img {
-    opacity: 1;
-}
-
-.food:not(.spread) .pic:not(.ready)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 30%, #ffd9a024 50%, transparent 70%) 0 0 / 250% 100%;
-    animation: shimmer 1.3s linear infinite;
-}
-
-@keyframes shimmer {
-    from {
-        background-position: 120% 0;
-    }
-
-    to {
-        background-position: -40% 0;
-    }
-}
+.pic img { opacity: 0; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+.pic.ready img { opacity: 1; }
+.food:not(.spread) .pic:not(.ready)::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, #ffd9a024 50%, transparent 70%) 0 0 / 250% 100%; animation: shimmer 1.3s linear infinite; }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -40% 0; } }
 
 /* ---------- full bleed hero: upar par header hero mein ghula hua ---------- */
-header {
-    transition: background-color 0.45s, border-color 0.45s;
-}
-
-header.top {
-    background: linear-gradient(#050b09cc, #050b0900);
-    border-color: transparent;
-    backdrop-filter: none;
-}
+header { transition: background-color 0.45s, border-color 0.45s; }
+header.top { background: linear-gradient(#050b09cc, #050b0900); border-color: transparent; backdrop-filter: none; }
 
 /* ---------- type scene ke andar: handiyon ke peeche bada naam ---------- */
-.scene-word {
-    position: absolute;
-    right: 3vw;
-    top: calc(var(--head) + 1svh);
-    font: 400 min(19vw, 34svh)/1 "Abril Fatface", Georgia, serif;
-    color: transparent;
-    background: linear-gradient(#ffd9a047, #ffd9a000 82%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    white-space: nowrap;
-    pointer-events: none;
-    user-select: none;
-    animation: word-in 0.9s var(--ease);
-}
-
-@keyframes word-in {
-    from {
-        opacity: 0;
-        translate: 4vw 0;
-    }
-}
-
-@media (max-width: 860px) {
-    .scene-word {
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 28vw;
-    }
-}
+.scene-word { position: absolute; right: 3vw; top: calc(var(--head) + 1svh); font: 400 min(19vw, 34svh)/1 "Abril Fatface", Georgia, serif; color: transparent; background: linear-gradient(#ffd9a047, #ffd9a000 82%); -webkit-background-clip: text; background-clip: text; white-space: nowrap; pointer-events: none; user-select: none; animation: word-in 0.9s var(--ease); }
+@keyframes word-in { from { opacity: 0; translate: 4vw 0; } }
+@media (max-width: 860px) { .scene-word { right: auto; left: 50%; transform: translateX(-50%); font-size: 28vw; } }
 
 /* ---------- depth of field: door ke masale dhundhle ---------- */
-.sprinkle span:nth-child(2) img,
-.sprinkle span:nth-child(5) img {
-    filter: blur(3px) drop-shadow(0 14px 10px #0006);
-}
-
-.hero-fire .sprinkle span:nth-child(2) img,
-.hero-fire .sprinkle span:nth-child(5) img {
-    filter: brightness(0.6) blur(3px);
-}
+.sprinkle span:nth-child(2) img, .sprinkle span:nth-child(5) img { filter: blur(3px) drop-shadow(0 14px 10px #0006); }
+.hero-fire .sprinkle span:nth-child(2) img, .hero-fire .sprinkle span:nth-child(5) img { filter: brightness(0.6) blur(3px); }
 
 /* ---------- low-key roshni: upar se ek narm spotlight, kinare gehre ---------- */
-#combos::before,
-#box::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse 55% 60% at 50% 12%, #ffd39a1a, transparent 70%), radial-gradient(ellipse 100% 90% at 50% 45%, transparent 55%, #0000008c 100%);
-}
-
-#combos>*,
-#box>* {
-    position: relative;
-}
+#combos::before, #box::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 55% 60% at 50% 12%, #ffd39a1a, transparent 70%), radial-gradient(ellipse 100% 90% at 50% 45%, transparent 55%, #0000008c 100%); }
+#combos > *, #box > * { position: relative; }
 
 /* ---------- scroll camera: sirf CSS scroll timeline, koi JS nahi ---------- */
 @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .hero-fire {
-            view-timeline: --hero block;
-        }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-fire { view-timeline: --hero block; }
+    .hero-fire .ring, .hero-fire .scene-word, .hero-fire .copy { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --hero; animation-range: exit 0% exit 90%; }
+    /* hero chhodte waqt camera handiyon mein ghusta hai */
+    .hero-fire .ring { animation-name: push-in; }
+    .hero-fire .copy { animation-name: drift-up; }
+    .hero-fire .scene-word { animation: word-in 0.9s var(--ease), sink linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 90%; }
 
-        .hero-fire .ring,
-        .hero-fire .scene-word,
-        .hero-fire .copy {
-            animation-timing-function: linear;
-            animation-fill-mode: both;
-            animation-timeline: --hero;
-            animation-range: exit 0% exit 90%;
-        }
+    #combos { view-timeline: --combos block; }
+    #combos .card { animation: rise linear backwards; animation-timeline: --combos; animation-range: entry 25% entry 95%; }
+    #combos .card:nth-child(2) { animation-range: entry 32% entry 100%; }
+    #combos .card:nth-child(3) { animation-range: entry 39% cover 42%; }
+    #combos .card:nth-child(4) { animation-range: entry 46% cover 46%; }
 
-        /* hero chhodte waqt camera handiyon mein ghusta hai */
-        .hero-fire .ring {
-            animation-name: push-in;
-        }
+    #table, #box { view-timeline: --scene block; }
+    #table > .stage, #box > .boxwrap { animation: dolly linear backwards; animation-timeline: --scene; animation-range: entry 10% cover 45%; }
 
-        .hero-fire .copy {
-            animation-name: drift-up;
-        }
-
-        .hero-fire .scene-word {
-            animation: word-in 0.9s var(--ease), sink linear both;
-            animation-timeline: auto, --hero;
-            animation-range: normal, exit 0% exit 90%;
-        }
-
-        #combos {
-            view-timeline: --combos block;
-        }
-
-        #combos .card {
-            animation: rise linear backwards;
-            animation-timeline: --combos;
-            animation-range: entry 25% entry 95%;
-        }
-
-        #combos .card:nth-child(2) {
-            animation-range: entry 32% entry 100%;
-        }
-
-        #combos .card:nth-child(3) {
-            animation-range: entry 39% cover 42%;
-        }
-
-        #combos .card:nth-child(4) {
-            animation-range: entry 46% cover 46%;
-        }
-
-        #table,
-        #box {
-            view-timeline: --scene block;
-        }
-
-        #table>.stage,
-        #box>.boxwrap {
-            animation: dolly linear backwards;
-            animation-timeline: --scene;
-            animation-range: entry 10% cover 45%;
-        }
-
-        .screen.last {
-            view-timeline: --last block;
-        }
-
-        .bed {
-            animation: turn 160s linear infinite, pull-back linear both;
-            animation-timeline: auto, --last;
-            animation-range: normal, entry 0% entry 100%;
-        }
-    }
+    .screen.last { view-timeline: --last block; }
+    .bed { animation: turn 160s linear infinite, pull-back linear both; animation-timeline: auto, --last; animation-range: normal, entry 0% entry 100%; }
+  }
 }
-
-@keyframes push-in {
-    to {
-        scale: 1.14;
-        translate: -3% 4%;
-        opacity: 0.45;
-    }
-}
-
-@keyframes drift-up {
-    to {
-        translate: 0 -9svh;
-        opacity: 0;
-    }
-}
-
-@keyframes sink {
-    to {
-        translate: 0 18svh;
-    }
-}
-
-@keyframes rise {
-    from {
-        translate: 0 60px;
-        opacity: 0.2;
-    }
-}
-
-@keyframes dolly {
-    from {
-        scale: 0.88;
-        opacity: 0.3;
-    }
-}
-
-@keyframes pull-back {
-    from {
-        scale: 1.35;
-    }
-}
+@keyframes push-in { to { scale: 1.14; translate: -3% 4%; opacity: 0.45; } }
+@keyframes drift-up { to { translate: 0 -9svh; opacity: 0; } }
+@keyframes sink { to { translate: 0 18svh; } }
+@keyframes rise { from { translate: 0 60px; opacity: 0.2; } }
+@keyframes dolly { from { scale: 0.88; opacity: 0.3; } }
+@keyframes pull-back { from { scale: 1.35; } }
 
 @media (prefers-reduced-motion: reduce) {
-
-    .glide::before,
-    .roll .digit>span,
-    .pic img {
-        transition: none;
-    }
-
-    .segment::before,
-    .scene-word,
-    .pic::before {
-        animation: none !important;
-    }
+  .glide::before, .roll .digit > span, .pic img { transition: none; }
+  .segment::before, .scene-word, .pic::before { animation: none !important; }
 }
 
 /* phone landscape: dibba aur form side by side screen ke andar (pehle form bahar nikal jaata tha) */
 @media (max-height: 520px) and (orientation: landscape) and (max-width: 860px) {
-    #box .boxwrap {
-        width: auto;
-        flex: 1;
-        min-width: 0;
-    }
-
-    #box .parcel {
-        width: 100%;
-        min-height: 300px;
-    }
-
-    #box .bill {
-        flex: 0 0 46%;
-        width: auto;
-    }
+  #box .boxwrap { width: auto; flex: 1; min-width: 0; }
+  #box .parcel { width: 100%; min-height: 300px; }
+  #box .bill { flex: 0 0 46%; width: auto; }
 }
 
 /* chhote phone par saare tabs ek hi line mein */
-@media (max-width: 520px) {
-    .tabs.glide {
-        gap: 0;
-    }
+@media (max-width: 520px) { .tabs.glide { gap: 0; } .tabs.glide button { padding: 0 8px; min-width: 44px; font-size: 0.92rem; } .hero-fire .tabs, .offers-stage > .tabs { left: 8px; right: 8px; justify-content: center; } }
 
-    .tabs.glide button {
-        padding: 0 8px;
-        min-width: 44px;
-        font-size: 0.92rem;
-    }
-
-    .hero-fire .tabs,
-    .offers-stage>.tabs {
-        left: 8px;
-        right: 8px;
-        justify-content: center;
-    }
+/* ---------- table: low-key roshni aur color grade ---------- */
+#table.wood { background: radial-gradient(ellipse 48% 62% at 30% 48%, #4a1c10, transparent 72%), #0b0403; }
+#table::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 90% at 40% 50%, transparent 45%, #000000b3 100%); }
+#table > * { position: relative; z-index: 1; }
+#table::after { z-index: 2; }
+#table > .side, #table > .arrows { z-index: 3; }
+#table > .arrows { position: absolute; }
+/* filmi grade: upar se garm roshni, saayon mein thanda teal */
+/* poore section par, taaki canvas ke kinare par koi chaukor na dikhe */
+#table::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.3; background: radial-gradient(ellipse 40% 50% at 30% 42%, #ffb25cb3, transparent 70%), linear-gradient(200deg, transparent 45%, #0e5a6699); }
+/* bhaap canvas ke upari kinare par kati na dikhe */
+#table > .stage canvas { -webkit-mask-image: linear-gradient(transparent, #000 12%); mask-image: linear-gradient(transparent, #000 12%); }
+@media (min-width: 861px) and (min-height: 500px) {
+  #table.screen { padding-left: 1vw; gap: 1vw; }
+  #table .side { width: clamp(410px, 35vw, 540px); }
 }
+
+/* ---------- menu: low-key table, spotlight aur leather ki kitaab ---------- */
+:where(.menu-stage) { position: relative; }
+.menu.green { background: #0b0403; }
+.menu .book { z-index: 1; }
+/* lakdi: table wali tasveer ka beech ka hissa, halka dhundhla hi achha lagta hai */
+.menu-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #1a0a05 url("/art/wood.webp") center / max(240vw, 240svh); }
+/* spotlight, vignette aur grade (garm beech, saayon mein teal) */
+.menu-scene::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 46% 62% at 50% 46%, #ffb86a3d, transparent 72%), radial-gradient(ellipse 80% 85% at 50% 48%, #0a030138, #070201d9 72%, #050100f5 100%); }
+.menu-scene::after { content: ""; position: absolute; inset: 0; opacity: 0.3; background: linear-gradient(200deg, #ffb25c66, transparent 45%, #0e5a66cc); }
+.prop, .spice { position: absolute; display: none; z-index: 1; }
+@media (min-width: 900px) and (min-height: 500px) {
+  /* kitaab khulte hi bartan dheere se andhere mein */
+  .prop, .spice { display: block; opacity: calc(1 - var(--o, 0) * 0.75); }
+  .prop { width: min(21vw, 38svh); }
+  .prop img { display: block; width: 100%; filter: brightness(0.86) saturate(1.1) contrast(1.08) drop-shadow(0 26px 20px #000c); }
+  .prop.salan { left: 4vw; top: calc(var(--head) + 4svh); }
+  .prop.kebab { right: 3vw; bottom: 5svh; width: min(24vw, 44svh); }
+  .prop.raita { left: 1vw; bottom: 3svh; width: min(19vw, 34svh); }
+  .prop.phirni { right: 6vw; top: calc(var(--head) + 5svh); width: min(15vw, 27svh); }
+  .prop.raita img, .prop.phirni img { filter: blur(2.5px) brightness(0.66) drop-shadow(0 22px 18px #000b); }
+  .spice { filter: brightness(0.7) drop-shadow(0 8px 8px #000a); }
+  .spice.anise { left: 21vw; top: 56%; width: 54px; }
+  .spice.chilli { right: 20vw; top: 44%; width: 96px; }
+  .spice.mint { left: 17vw; top: 24%; width: 38px; filter: blur(2px) brightness(0.6); }
+}
+.prop i { position: absolute; left: 30%; bottom: 55%; width: 30%; height: 95%; border-radius: 50%; background: radial-gradient(closest-side, #fff1dc8c, #fff1dc2e 55%, transparent); opacity: 0; animation: wisp 5.4s ease-out infinite; }
+.prop i:nth-of-type(2) { left: 45%; animation-delay: 1.8s; }
+.prop i:nth-of-type(3) { left: 36%; animation-delay: 3.6s; }
+@keyframes wisp { 0% { opacity: 0; transform: translateY(20%) scale(0.5, 0.6); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translate(35%, -80%) scale(1.5, 1.35) rotate(12deg); } }
+
+/* leather: SVG noise par roshni, ek hi baar banta hai */
+.menu .book .front { --leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2.4' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  background: radial-gradient(ellipse 75% 55% at 46% 30%, #ffb87438, transparent 70%), linear-gradient(90deg, #0008 0, #0000 5%, #ffffff1c 7%, #0000 9%), linear-gradient(135deg, #4a1c0eeb, #6e2c14d9 45%, #2a0d06f2), var(--leather);
+  background-blend-mode: normal, normal, multiply, normal; border: 1px solid #1d0904; gap: 12px;
+  box-shadow: inset 0 0 60px #0009, 3px 3px 0 #e9dcb8, 5px 5px 0 #a8946c, 7px 7px 0 #e0d0a8, 10px 10px 0 #2a0f07, 0 40px 70px 8px #000d; }
+/* sunehri double lakeer aur silai */
+.menu .book .front::before { content: ""; position: absolute; inset: 4.5%; border: 2px solid #d9ae62; border-radius: 10px; outline: 1px solid #d9ae6299; outline-offset: -8px; box-shadow: 0 1px 2px #000a, inset 0 1px 2px #000a; }
+.menu .book .front::after { content: ""; position: absolute; inset: 2%; border: 1px dashed #e8c37a59; border-radius: 12px; }
+.corners i { position: absolute; z-index: 1; width: 13%; aspect-ratio: 1; background: linear-gradient(135deg, #fff0bd, #c8933f 38%, #7a5320 62%, #e8c37a); clip-path: polygon(0 0, 100% 0, 78% 16%, 34% 34%, 16% 78%, 0 100%); filter: drop-shadow(0 2px 3px #000a); }
+.corners i:nth-child(1) { left: 2.5%; top: 2%; }
+.corners i:nth-child(2) { right: 2.5%; top: 2%; rotate: 90deg; }
+.corners i:nth-child(3) { right: 2.5%; bottom: 2%; rotate: 180deg; }
+.corners i:nth-child(4) { left: 2.5%; bottom: 2%; rotate: 270deg; }
+.emblem { width: 27%; max-width: 128px; fill: none; stroke: #e2b96e; stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 -1px 0 #0009) drop-shadow(0 1px 0 #fff2); }
+/* sunehra foil */
+.front strong { background: linear-gradient(105deg, #b9853a, #ffeab0 28%, #c8933f 46%, #fff3c9 62%, #a9742f 84%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 1px #000b); }
+@keyframes foil { to { background-position: 100% 0; } }
+.front em { font: italic 0.95rem "Playfair Display", Georgia, serif; color: #e8c98e; text-align: center; padding: 0 12%; }
+.front small { margin-top: 8%; padding: 7px 18px; border: 1px solid #e8c37a66; border-radius: 99px; background: #0003; }
+.ribbon { position: absolute; bottom: -34px; left: 64%; width: 20px; height: 52px; background: linear-gradient(90deg, #6d0f12, #b51f22 45%, #6d0f12); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+/* kaagaz ka resha */
+.menu .page { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.08 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(ellipse 90% 75% at 50% 40%, #fdf6e1, #ead9ae); }
+/* badi screen par kitaab bhi badi */
+@media (min-width: 900px) and (min-height: 500px) {
+  .menu .book { --h: min(760px, 100svh - var(--head) - 60px); width: min(1220px, 100%, var(--h) * 1.85); }
+  .menu-stage { padding-bottom: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .prop i { display: none; } }
+
+/* ---------- combos: menu wali lakdi aur leather, har card par apni roshni ---------- */
+#combos.wood { background: #1a0a05 url("/art/wood.webp") center / max(240vw, 240svh); }
+#combos::before { background: radial-gradient(ellipse 60% 55% at 50% 40%, #ffb86a33, transparent 72%), radial-gradient(ellipse 85% 88% at 50% 50%, #0a030159, #070201d9 70%, #050100f7 100%); }
+#combos::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.3; background: linear-gradient(200deg, #ffb25c59, transparent 45%, #0e5a66b3); }
+#combos > * { z-index: 1; }
+#combos > h2 { background: linear-gradient(105deg, #c8933f, #ffeab0 30%, #d9a752 50%, #fff3c9 68%, #b9853a) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 2px #000c); }
+#combos > p { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #f0dcb4; }
+
+#combos .card { position: relative; border: 1px solid #d9ae6266; border-radius: 14px; background: radial-gradient(ellipse 110% 55% at 50% 12%, #7a3417e6, transparent 70%), linear-gradient(160deg, #3a170c, #1d0a05 55%, #120503); box-shadow: inset 0 0 40px #0009, 0 30px 44px -8px #000e, 0 6px 14px #000a; }
+/* sunehri andar ki lakeer */
+#combos .card::after { content: ""; position: absolute; inset: 7px; z-index: 7; border: 1px solid #d9ae6259; border-radius: 9px; pointer-events: none; }
+#combos .corners { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+#combos .corners i { width: 26px; }
+#combos .shot { background: none; isolation: isolate; }
+/* khane ke neeche garm roshni ka ghera */
+#combos .shot::before { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; bottom: 2%; height: 72%; border-radius: 50%; background: radial-gradient(closest-side, #ffab4f66, #ff8a2a1f 60%, transparent); }
+#combos .shot .food { overflow: visible; } /* parchhai chaukor mein kati na dikhe */
+#combos .shot .pic img { filter: saturate(1.12) contrast(1.1) brightness(0.96); }
+#combos .shot .food.spread .pic { filter: drop-shadow(0 16px 12px #000d); }
+.vapour { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.vapour i { position: absolute; left: 30%; bottom: 38%; width: 24%; height: 60%; border-radius: 50%; background: radial-gradient(closest-side, #fff1dc80, #fff1dc29 55%, transparent); opacity: 0; animation: wisp 5.4s ease-out infinite; }
+.vapour i:nth-child(2) { left: 46%; animation-delay: 1.8s; }
+.vapour i:nth-child(3) { left: 38%; animation-delay: 3.6s; }
+#combos .shot .badge { top: 14px; left: 14px; z-index: 9; background: linear-gradient(135deg, #c02a26, #7a1214); border: 1px solid #e8c37a99; box-shadow: 0 4px 10px #000a; }
+#combos h3 { font-family: "Abril Fatface", Georgia, serif; font-weight: 400; color: #f7e3b5; letter-spacing: 0.04em; }
+#combos .body ul { border-top: 1px solid #d9ae6240; padding-top: min(8px, 0.8svh); }
+#combos .price b { color: transparent; background: linear-gradient(105deg, #d9a752, #ffeab0 45%, #c8933f); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 1px #000b); }
+#combos .btn.on { background: linear-gradient(#fff4dc, #e8c98e); border-color: #ffe9ba; box-shadow: 0 6px 14px #000a, inset 0 1px 0 #fff; }
+@media (hover: hover) { #combos .card:hover { border-color: #f0cd85; box-shadow: inset 0 0 40px #0009, 0 34px 50px -8px #000, 0 0 26px #ffab4f40; } }
+/* poori window, table aur menu ki tarah */
+@media (min-height: 500px) {
+  #combos.screen { height: 100svh; padding-top: calc(var(--head) + 8px); scroll-margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vapour { display: none; } }
+
+/* ---------- order: combos wali lakdi, sunehra dibba aur parchment bill ---------- */
+#box.green { background: #1a0a05 url("/art/wood.webp") center / max(240vw, 240svh); }
+#box::before { background: radial-gradient(ellipse 62% 58% at 50% 45%, #ffb86a33, transparent 72%), radial-gradient(ellipse 85% 88% at 50% 50%, #0a030159, #070201d9 70%, #050100f7 100%); }
+#box::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.3; background: linear-gradient(200deg, #ffb25c59, transparent 45%, #0e5a66b3); }
+#box > * { z-index: 1; }
+#box .corners { position: absolute; inset: 0; pointer-events: none; }
+#box .corners i { width: 28px; }
+
+#box .parcel { border: 1px solid #d9ae6280; background: radial-gradient(ellipse 90% 70% at 50% 35%, #5a2412, transparent 75%), linear-gradient(160deg, #2a0f08, #100403); box-shadow: inset 0 0 0 7px #1c0a05, inset 0 0 0 8px #d9ae6266, inset 0 0 60px 8px #000c, 0 34px 50px -6px #000e, 0 8px 18px #000b; }
+#box .tub { position: relative; border-color: #d9ae6266; background: radial-gradient(ellipse 100% 60% at 50% 22%, #7a3417, transparent 72%), linear-gradient(#2c1209, #160703); box-shadow: inset 0 0 18px #0008, 0 10px 18px #000b; }
+#box .tub .food { background: radial-gradient(closest-side, #ffab4f4d, transparent); overflow: visible; }
+#box .tub .pic img { filter: saturate(1.12) contrast(1.1) drop-shadow(0 10px 8px #000c); }
+#box .tub .vapour { height: 55%; }
+#box .tub .name { color: #f7e3b5; }
+#box .step { background: #0005; border-color: #d9ae6280; }
+#box .empty { font: italic 1.05rem "Playfair Display", Georgia, serif; color: #f0dcb4; }
+#box .lid { background: radial-gradient(ellipse 70% 55% at 50% 35%, #7a3418, transparent 75%), linear-gradient(135deg, #4a1c0e, #2a0d06); box-shadow: inset 0 0 0 12px #2a0f07, inset 0 0 0 14px #d9ae62, inset 0 0 50px #0009; color: #f0cd85; }
+
+/* bill: purana kaagaz, sunehri double lakeer */
+#box .bill { position: relative; border: 1px solid #a9742f; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.08 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(ellipse 95% 75% at 50% 35%, #fdf3d8, #e2cb98); box-shadow: inset 0 0 0 6px #f3e3bb, inset 0 0 0 7px #a9742f99, inset 0 0 44px #8a5a2040, 0 34px 50px -6px #000e, 0 8px 18px #000b; }
+#box .bill h2 { color: #4a230f; text-shadow: 0 1px 0 #fff8; }
+#box .bill h3 { color: #7a3a12; padding-bottom: 4px; border-bottom: 1px solid #a9742f66; }
+#box .bill input { background: #fffaeccc; border-color: #a9742f80; box-shadow: inset 0 2px 5px #6b43161f; }
+#box .bill .segment { background: #fffaeccc; border-color: #a9742f80; }
+#box .segment::before, #box .progress-btn, #box .hold-btn { background-color: #3d1a0b; box-shadow: inset 0 0 0 1px #e8c37a99, 0 4px 10px #3a1a0866; }
+#box .bill .btn.ink.on { color: #ffe9ba; border-color: #3d1a0b; }
+#box .bill small { color: #5a3a1c; }
+@media (min-width: 861px) and (min-height: 500px) {
+  #box.screen { height: 100svh; padding-top: calc(var(--head) + 10px); scroll-margin-top: 0; }
+  #box .boxwrap, #box .bill { width: min(520px, 42vw); height: min(600px, 95%); }
+  #box .bill { padding-inline: 26px; }
+}
+#box .parcel.sealed .vapour { display: none; } /* band dibbe ke upar bhaap na dikhe */
+
+/* ---------- offers: low-key spotlight, har offer ka mood, brass thali ---------- */
+.screen.poster { background: radial-gradient(ellipse 55% 70% at 70% 55%, color-mix(in srgb, var(--tone), white 6%), var(--tone) 35%, color-mix(in srgb, var(--tone), black 62%) 70%, color-mix(in srgb, var(--tone), black 86%)); }
+.mood { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* upar se spotlight aur kinaron par andhera */
+.mood::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from 160deg at 72% -12%, transparent 0deg, #ffe2a82e 16deg, #ffe2a83d 22deg, #ffe2a82e 28deg, transparent 44deg); }
+.mood::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 85% 90% at 62% 52%, transparent 45%, #000000a6 100%), linear-gradient(0deg, #000000a8, transparent 30%); }
+.mood i { position: absolute; inset: -20% -10%; animation-iteration-count: infinite; animation-timing-function: linear; }
+.poster[inert] .mood i, .poster[inert] .vapour i { animation-play-state: paused; }
+/* monsoon: do gehraiyon mein baarish */
+.mood-monsoon i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='240'%3E%3Cpath stroke='%23fff' stroke-opacity='.34' stroke-width='1.2' stroke-linecap='round' d='M20 10l-5 34M88 60l-6 40M140 20l-4 28M50 130l-6 42M118 170l-5 32M12 190l-3 22M150 120l-5 36M76 205l-4 26'/%3E%3C/svg%3E"); animation-name: rain; animation-duration: 0.9s; }
+.mood-monsoon i:nth-child(2) { background-size: 100px 150px; opacity: 0.5; animation-duration: 0.75s; }
+@keyframes rain { from { transform: translate(40px, -240px); } to { transform: translate(0, 0); } }
+.mood-monsoon i:nth-child(2) { animation-name: rain-far; }
+@keyframes rain-far { from { transform: translate(25px, -150px); } to { transform: translate(0, 0); } }
+/* friday aur welcome: garm jashn wali bokeh */
+.mood-friday i, .mood-welcome i { background: radial-gradient(circle at 12% 30%, #ffd27a66 0 14px, transparent 30px), radial-gradient(circle at 30% 70%, #ff9a5a4d 0 8px, transparent 20px), radial-gradient(circle at 48% 18%, #ffe6a84d 0 22px, transparent 42px), radial-gradient(circle at 66% 82%, #ffd27a4d 0 12px, transparent 28px), radial-gradient(circle at 84% 24%, #ffb86a66 0 18px, transparent 36px), radial-gradient(circle at 92% 62%, #ffe6a859 0 7px, transparent 18px); animation-name: bokeh; animation-duration: 9s; animation-direction: alternate; animation-timing-function: ease-in-out; }
+.mood-friday i:nth-child(2), .mood-welcome i:nth-child(2) { rotate: 180deg; opacity: 0.6; animation-duration: 13s; }
+@keyframes bokeh { from { transform: translate(-2%, 3%); opacity: 0.55; } to { transform: translate(2%, -3%); opacity: 1; } }
+/* midnight: taare */
+.mood-midnight i { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='1.4'/%3E%3Ccircle cx='110' cy='70' r='.8'/%3E%3Ccircle cx='200' cy='25' r='1.1'/%3E%3Ccircle cx='60' cy='150' r='.9'/%3E%3Ccircle cx='170' cy='130' r='1.6'/%3E%3Ccircle cx='235' cy='200' r='.8'/%3E%3Ccircle cx='95' cy='225' r='1.2'/%3E%3C/g%3E%3C/svg%3E"); animation-name: twinkle; animation-duration: 3.4s; animation-direction: alternate; animation-timing-function: ease-in-out; }
+.mood-midnight i:nth-child(2) { translate: 130px 90px; animation-delay: -1.7s; }
+@keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.85; } }
+/* monday: dopahar ki kirne */
+.mood-monday i:first-child { inset: -60% -30% auto auto; width: 120vmax; height: 120vmax; background: repeating-conic-gradient(#ffdf8a1f 0 7deg, transparent 7deg 20deg); -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); animation-name: rays; animation-duration: 60s; }
+@keyframes rays { to { transform: rotate(360deg); } }
+
+.screen.poster .word { color: transparent; background: linear-gradient(105deg, #d9a752, #ffeab0 22%, #fbdc9f 40%, #fff6d4 55%, #c8933f 78%, #ffe3a0) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 16px 20px #0009); }
+.promo h3 { color: #ffe9ba; }
+.promo p { color: #fff0dc; }
+.actions s { opacity: 0.6; }
+.poster .btn.on { background: linear-gradient(#fff4dc, #e8c98e); border-color: #ffe9ba; box-shadow: 0 10px 24px #000a, inset 0 1px 0 #fff; }
+
+/* handi ke neeche brass ki thali aur farsh par parchhai */
+.plate::before { inset: 38% -1% -5%; background: radial-gradient(ellipse at 50% 40%, #6a3413, #2c1206 55%, #8a5a20 66%, #f1cd80 69%, #7a4b17 73%, #3a1c08 100%); box-shadow: inset 0 3px 8px #ffe3a066, 0 14px 0 -4px #3a1c08, 0 40px 60px 6px #000c; }
+.plate::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 3%; height: 20%; border-radius: 50%; background: radial-gradient(closest-side, #000d, transparent); }
+.plate .food.hero { z-index: 1; }
+.food.hero .pic img { filter: saturate(1.14) contrast(1.08); }
+.plate .vapour { z-index: 2; overflow: visible; }
+.plate .vapour i { bottom: 66%; width: 26%; height: 55%; }
+.seal-price { z-index: 3; background: radial-gradient(circle at 35% 28%, #ffd99a, #c27a34 40%, #6e2f0c 80%); border: 5px double #ffe3b0; box-shadow: 0 0 0 5px #7a3a12, 0 0 0 7px #e8c37a99, 0 18px 34px #000b, inset 0 0 18px #0006; text-shadow: 0 2px 3px #0009; }
+
+.offers-stage > .tabs { background: #0000004d; border: 1px solid #e8c37a3d; border-radius: 18px; padding: 4px; }
+@media (min-width: 861px) { .offers-stage > .tabs { right: auto; } }
+
+/* naya offer aate hi: naam, handi aur daam ek ke baad ek */
+.poster:not([inert]) .word { animation: come-up 0.8s var(--ease) both; }
+.poster:not([inert]) .promo { animation: come-up 0.8s 0.12s var(--ease) both; }
+.poster:not([inert]) .plate { animation: plate-in 0.95s 0.05s var(--ease) both; }
+.poster:not([inert]) .seal-price { animation: stamp-in 0.55s 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes come-up { from { opacity: 0; translate: 0 34px; } }
+@keyframes plate-in { from { opacity: 0; translate: 6vw 0; scale: 0.92; } }
+@keyframes stamp-in { from { opacity: 0; scale: 1.9; } }
+@media (prefers-reduced-motion: reduce) { .mood i { display: none; } }
+/* naam poora dikhe: y/g na kate, aur desktop par handi ke peeche na chhupe */
+.screen.poster .word { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+@media (min-width: 861px) { .screen.poster .word { font-size: min(14vw, calc(88vw / var(--len))); } }
+@media (max-width: 520px) {
+  .offers-stage > .tabs { flex-wrap: nowrap; justify-content: center; left: 10px; right: 10px; gap: 0; }
+  .offers-stage > .tabs button { padding-inline: 8px; font-size: 12.5px; white-space: nowrap; }
+}
+
+/* ---------- footer: dahakti angeethi ---------- */
+.screen.last .bed { opacity: 1; }
+.bed img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.screen.last .bed { will-change: transform; }
+.bed img:first-child { opacity: 0.8; }
+.bed .coal-glow { will-change: opacity; animation: breathe 3.8s ease-in-out infinite alternate; }
+@keyframes breathe { 0% { opacity: 0.15; } 40% { opacity: 0.75; } 55% { opacity: 0.45; } 100% { opacity: 0.95; } }
+/* low-key: beech mein garm roshni, kinaron par andhera */
+.screen.last::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 75% 80% at 50% 55%, transparent 40%, #070201b8 82%, #030100f0), linear-gradient(0deg, #ff4a0c30, transparent 38%); }
+.smoke, .embers { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.smoke i { position: absolute; bottom: -28%; width: 38vmax; height: 38vmax; border-radius: 50%; background: radial-gradient(closest-side, #d9c3ad33, #d9c3ad12 55%, transparent); animation: plume 13s linear infinite; opacity: 0; }
+.smoke i:nth-child(1) { left: -8%; } .smoke i:nth-child(2) { left: 8%; animation-delay: -6s; } .smoke i:nth-child(3) { left: 24%; animation-delay: -9.5s; }
+.smoke i:nth-child(4) { right: -8%; animation-delay: -3s; } .smoke i:nth-child(5) { right: 8%; animation-delay: -8s; } .smoke i:nth-child(6) { right: 24%; animation-delay: -11.5s; }
+@keyframes plume { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6vw, -85svh) scale(1.5); } }
+.embers i { position: absolute; left: var(--x); bottom: var(--y); width: var(--s); height: calc(var(--s) * 1.5); border-radius: 50%; background: radial-gradient(#fff0c0 20%, #ffa030 55%, #ff3d0000 72%); scale: 2.6; will-change: transform, opacity; opacity: 0; animation: ember var(--t) var(--d) ease-out infinite; }
+@keyframes ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 12% { opacity: 1; } 55% { opacity: 0.85; transform: translate(var(--sway), -24svh) scale(0.85); } 100% { opacity: 0; transform: translate(calc(var(--sway) * -0.4), -52svh) scale(0.3); } }
+.paused .smoke i, .paused .embers i, .paused .coal-glow, .paused .over { animation-play-state: paused; }
+
+/* beech ka gola: taambe ki halki roshni aur naqqashi wali lakeer */
+.screen.last .over { z-index: 3; background: radial-gradient(circle at 50% 108%, #ff6a1f38, transparent 55%), radial-gradient(closest-side, #0d0908f7 88%, #0d090800); }
+.over::before { content: ""; position: absolute; inset: 3.5%; border-radius: 50%; border: 1px solid #e8c37a4d; box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px #e8c37a1f, inset 0 -20px 50px #ff5a1f26; pointer-events: none; }
+.over::after { content: ""; position: absolute; inset: -2%; border-radius: 50%; pointer-events: none; box-shadow: 0 0 60px 10px #ff6a1f59, inset 0 0 40px #ff6a1f33; animation: breathe 5s ease-in-out infinite alternate; }
+.paused .over::after { animation-play-state: paused; }
+.over > * { position: relative; z-index: 1; }
+.over .big.glow { color: transparent; background: linear-gradient(105deg, #d9a752, #ffeab0 25%, #fff8e4 48%, #e8b866 72%, #fff0c0) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 0 18px #ff5a1f8c) drop-shadow(0 5px 6px #000c); }
+.over .divider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 56%; margin: calc(var(--hole) * 0.004) 0; }
+.over .divider::before, .over .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #e8c37a); }
+.over .divider::after { rotate: 180deg; }
+.over .divider img { width: clamp(11px, var(--hole) * 0.042, 22px); }
+.over p.slogan { font-family: "Playfair Display Variable", "Playfair Display", Georgia, serif; font-style: italic; color: #ffe9c4; font-size: clamp(12px, var(--hole) * 0.05, 22px); }
+.over p.hours { letter-spacing: 0.16em; text-transform: uppercase; font-size: clamp(10px, var(--hole) * 0.029, 13px); color: #d8b98a; }
+.over .btn.on { background: linear-gradient(#fff4dc, #e8bd72); border-color: #ffe9ba; color: #2a1406; padding-inline: clamp(18px, var(--hole) * 0.07, 34px); box-shadow: 0 0 0 4px #e8c37a26, 0 0 26px #ff7a1f73, 0 10px 20px #000a; }
+.over .btn.on:hover { box-shadow: 0 0 0 6px #e8c37a40, 0 0 40px #ff7a1fb3, 0 10px 20px #000a; }
+.over nav a { position: relative; transition: color 0.25s; }
+.over nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22%; height: 1px; background: #ffe9ba; scale: 0 1; transition: scale 0.3s var(--ease); }
+.over nav a:hover, .over nav a:focus-visible { color: #fff4dc; }
+.over nav a:hover::after, .over nav a:focus-visible::after { scale: 1 1; }
+.last:not(.paused) .over > * { animation: come-up 0.7s var(--ease) backwards; }
+.last:not(.paused) .over .big { animation: come-up 0.7s var(--ease) backwards; }
+.last:not(.paused) .over > :nth-child(2) { animation-delay: 0.08s; }
+.last:not(.paused) .over > :nth-child(3) { animation-delay: 0.16s; }
+.last:not(.paused) .over > :nth-child(4) { animation-delay: 0.22s; }
+.last:not(.paused) .over > :nth-child(5) { animation-delay: 0.3s; }
+.last:not(.paused) .over > :nth-child(6) { animation-delay: 0.38s; }
+@media (prefers-reduced-motion: reduce) { .embers, .smoke { display: none; } .bed .coal-glow { opacity: 0.55; } }
+@media (max-height: 480px) {
+  .over .divider { display: none; }
+  .over nav { gap: 0 6px; margin-top: 0; font-size: 11px; }
+  .over .btn { margin-top: 0; }
+}
+
+/* screen se bahar: lagataar chalne wale animation ruk jaate hain */
+[data-off] :is(.vapour i, .prop i, .mood i, .embers i, .smoke i, .sprinkle img, .coal-glow), [data-off] .over::after { animation-play-state: paused !important; }

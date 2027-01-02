@@ -18,7 +18,7 @@ const SPREAD = "(min-width: 900px) and (min-height: 500px)";
 // Itni jagah ho to section pehle ruk jaata hai, phir scroll ke saath cover khulta hai (globals.css mein yahi shart hai)
 const PIN = "(min-width: 900px) and (min-height: 500px), (min-width: 600px) and (min-height: 900px)";
 // ruke hue scroll ka hissa: HOLD tak band, agle TURN mein khulta hai, baaki padhne ke liye
-const HOLD = 0.23, TURN = 0.4;
+const HOLD = 0.12, TURN = 0.4;
 const pinned = () => window.matchMedia(PIN).matches;
 
 function Dishes({ list }) {
@@ -61,7 +61,7 @@ export default function MenuBook() {
     const o = v * v * (3 - 2 * v);
     section.current.style.setProperty("--o", o.toFixed(4));
     setOpen(o > 0.97);
-  }, 0.6);
+  }, 1.8);
 
   // Phone par (kitaab screen se lambi): aadhi screen mein dikhe to khulo, poora bahar jaaye tab band.
   useEffect(() => {
@@ -108,6 +108,16 @@ export default function MenuBook() {
   return (
     <section id="menu" ref={section} className="menu green">
       <div className="menu-stage">
+        {/* sirf sajawat: lakdi ki table, spotlight aur aas-paas rakhe bartan */}
+        <div className="menu-scene" aria-hidden="true">
+          <div className="prop salan"><img src="/art/salan.webp" alt="" loading="lazy" /><i /><i /><i /></div>
+          <div className="prop kebab"><img src="/art/kebab.webp" alt="" loading="lazy" /><i /><i /><i /></div>
+          <div className="prop raita"><img src="/art/raita.webp" alt="" loading="lazy" /></div>
+          <div className="prop phirni"><img src="/art/phirni.webp" alt="" loading="lazy" /></div>
+          <img className="spice anise" src="/art/anise.webp" alt="" loading="lazy" />
+          <img className="spice chilli" src="/art/chilli.webp" alt="" loading="lazy" />
+          <img className="spice mint" src="/art/mint.webp" alt="" loading="lazy" />
+        </div>
         <div className={`book ${open ? "open" : ""}`}>
           <div className="page right" inert={!open}>
             {!spread && head}
@@ -117,7 +127,13 @@ export default function MenuBook() {
           {/* cover: kabhi hide nahi hota, sirf kabze par ghoomta hai. Uska andar wala hissa baayan panna hai */}
           <div className="cover">
             <button className="face front" onClick={() => toggle(true)} inert={open} aria-label="Menu kholo">
+              <span className="corners"><i /><i /><i /><i /></span>
+              <svg className="emblem" viewBox="0 0 120 110">
+                <path d="M30 55 H90 C96 75 84 98 60 98 C36 98 24 75 30 55 Z M26 55 H94 M46 42 C38 32 54 26 46 12 M62 42 C54 32 70 26 62 12 M78 42 C70 32 86 26 78 12" />
+              </svg>
               <strong>{brand.name}</strong>
+              <em>{brand.tagline}</em>
+              <span className="ribbon" />
               <small>Menu kholne ke liye tap karo</small>
             </button>
             <div className="face back" inert={!open || !spread}>

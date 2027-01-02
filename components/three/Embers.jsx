@@ -111,6 +111,42 @@ export function Smoke() {
   );
 }
 
+let steamMap; // saari dishes ek hi tasveer baantti hain
+const WISPS = 6;
+
+// garm bartan se uthti bhaap. size = dish ki chaudai, seed se har dish ki lehar alag
+export function Steam({ size, seed }) {
+  const group = useRef();
+  const map = useMemo(() => (steamMap ??= puff()), []);
+  const time = useRef(0);
+  useFrame((state, dt) => {
+    const still = reducedMotion();
+    if (!still) {
+      time.current += Math.min(dt, 0.05);
+      state.invalidate();
+    }
+    group.current.children.forEach((s, i) => {
+      const k = seed * 17 + i;
+      const p = (time.current / (2.8 + rand(k, 21) * 1.6) + i / WISPS + rand(seed, 22)) % 1;
+      const x = (rand(k, 23) - 0.5) * 0.38 + Math.sin(p * 5 + k) * 0.08 * p;
+      s.position.set(x * size, (0.1 + p * 0.66) * size, 0.05);
+      const w = (0.22 + p * 0.38) * size;
+      s.scale.set(w, w * 1.7, 1);
+      s.material.opacity = Math.sin(p * Math.PI) * (1 - p * 0.4) * 0.5;
+      s.material.rotation = (rand(k, 24) - 0.5) * 0.8 + p * (k % 2 ? 0.6 : -0.6);
+    });
+  });
+  return (
+    <group ref={group}>
+      {Array.from({ length: WISPS }, (_, i) => (
+        <sprite key={i} renderOrder={2}>
+          <spriteMaterial map={map} color="#f3e6d6" transparent depthWrite={false} opacity={0} toneMapped={false} />
+        </sprite>
+      ))}
+    </group>
+  );
+}
+
 const SPARKS = 46;
 
 // chhote angare jo koylon se udkar bujhte hain

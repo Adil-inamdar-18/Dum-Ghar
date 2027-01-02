@@ -48,6 +48,8 @@ export default function Offers() {
             const old = catalog[o.base].price;
             return (
               <article key={o.id} inert={offers[active].id !== o.id} className="screen poster" style={{ "--tone": o.color }} onPointerMove={parallax}>
+                {/* har offer ka apna mahaul: baarish, jashn, raat, dhoop, swagat */}
+                <div className={`mood mood-${o.word.toLowerCase()}`} aria-hidden="true"><i /><i /></div>
                 <div className="word" style={{ "--len": o.word.length }}>{title(o.word)}</div>
                 <Sprinkle />
                 <div className="promo">
@@ -60,6 +62,7 @@ export default function Offers() {
                 </div>
                 <div className="plate">
                   <Food id={o.id} className="hero" />
+                  <span className="vapour" aria-hidden="true"><i /><i /><i /></span>
                   <span className="seal-price">₹{o.price}<small>{Math.round((1 - o.price / old) * 100)}% off</small></span>
                 </div>
               </article>

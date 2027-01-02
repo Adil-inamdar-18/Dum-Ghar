@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useInView, useSmoothScroll } from "../../lib/hooks";
 import { parallax } from "../../lib/parallax";
 import Sprinkle from "../Sprinkle";
@@ -52,6 +52,11 @@ export default function Layers() {
   const title = useRef(null);
   const cast = useRef([]);
   const piece = useRef([]);
+  // naap sirf screen badalne par lete hain; har frame naapne se scroll atakta hai
+  const size = useRef(null);
+  useEffect(() => {
+    document.fonts?.ready.then(() => (size.current = null));
+  }, []);
   const [{ shown, sealed }, setStage] = useState({ shown: 0, sealed: false });
   const [view, seen] = useInView("0px");
 
@@ -61,7 +66,21 @@ export default function Layers() {
     const t = parts.map((_, i) => clamp(u - i));
     const el = pot.current;
     const stage = el.parentElement;
-    const W = el.offsetWidth;
+    const key = `${window.innerWidth}x${window.innerHeight}`;
+    if (size.current?.key !== key) {
+      const portrait = window.innerWidth / window.innerHeight < 1.25;
+      const header = document.querySelector("header").offsetHeight;
+      const reserve = portrait ? title.current.firstElementChild.offsetHeight : 0;
+      size.current = {
+        key,
+        portrait,
+        W: el.offsetWidth,
+        vw: stage.clientWidth,
+        room: stage.clientHeight - header - reserve - parseFloat(getComputedStyle(el).bottom) - 14,
+        tag: piece.current[ITEMS - 1].lastElementChild.offsetWidth,
+      };
+    }
+    const { portrait, W, vw, room, tag } = size.current;
 
     // t ka 86% safar, baaki 14% baithne ka halka jhatka
     const bump = t.map((v) => Math.sin(Math.PI * clamp((v - 0.86) / 0.14)));
@@ -97,14 +116,8 @@ export default function Layers() {
     });
 
     // poora dher screen mein aaye utna chhota; jaise jaise dher ghatta hai, camera paas aata hai
-    const header = document.querySelector("header").offsetHeight;
-    const portrait = window.innerWidth / window.innerHeight < 1.25;
-    const reserve = portrait ? title.current.firstElementChild.offsetHeight : 0;
-    const room = stage.clientHeight - header - reserve - parseFloat(getComputedStyle(el).bottom) - 14;
     // naam dikh rahe hon to itna hi bada karo ki daayein se na katein (phone par handi thodi baayein khisakti hai, CSS dekho)
-    const vw = stage.clientWidth;
     const slide = portrait && vw <= 520 ? 0.08 * vw : 0;
-    const tag = piece.current[ITEMS - 1].lastElementChild.offsetWidth;
     const wide = Math.min(1, (vw / 2 + slide - tag - 6) / (0.48 * W + slide));
     const sideFit = wide + (1 - wide) * smooth((t[ITEMS - 1] - 0.4) / 0.5); // naam gayab hone ke baad hi bada
     const fit = Math.min(sideFit, room / (((800 - top) / 1000) * W));
@@ -114,7 +127,7 @@ export default function Layers() {
 
     const next = { shown: Math.ceil(u - 0.02), sealed: u > ITEMS - 0.03 };
     setStage((old) => (old.shown === next.shown && old.sealed === next.sealed ? old : next));
-  }, 1.1 / ITEMS);
+  }, 0.6);
 
   const jump = (i) => scrollTo(i === ITEMS ? 1 : i ? START + (i / ITEMS) * LENGTH : 0);
 

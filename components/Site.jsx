@@ -14,6 +14,12 @@ import Last from "./sections/Last";
 
 export default function Site() {
   useEffect(pointerFx, []);
+  // screen se door wale sections ke lagataar animation ruke rehte hain (fx.css: [data-off])
+  useEffect(() => {
+    const io = new IntersectionObserver((list) => list.forEach((e) => e.target.toggleAttribute("data-off", !e.isIntersecting)), { rootMargin: "120px" });
+    document.querySelectorAll("main > section, footer").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return (
     <>
       <Intro />

@@ -8,8 +8,11 @@ import { useOrder } from "../../lib/store";
 import Food from "../Food";
 import { useSettle } from "../../lib/hooks";
 
+// thandi cheezon par bhaap nahi
+const COLD = new Set(["chaas", "raita", "phirni", "tukda"]);
+
 export default function Box() {
-  const section = useSettle();
+  const section = useSettle(true);
   const { items, clear, add, remove } = useOrder();
   const [form, setForm] = useState({ name: "", phone: "", address: "", way: "delivery", heat: "Medium" });
   const [sealed, setSealed] = useState(false);
@@ -58,6 +61,7 @@ export default function Box() {
             {rows.map(([id, q]) => (
               <li key={id} className="tub">
                 <Food id={id} />
+                {!COLD.has(catalog[id].base ?? id) && <span className="vapour" aria-hidden="true"><i /><i /><i /></span>}
                 <span className="name">{catalog[id].name}</span>
                 <div className="step">
                   <button type="button" aria-label={`${catalog[id].name} ek kam karo`} onClick={() => remove(id)}>−</button>
@@ -68,6 +72,7 @@ export default function Box() {
               </li>
             ))}
           </ul>
+          <span className="corners" aria-hidden="true"><i /><i /><i /><i /></span>
           {!n && <p className="empty">Dibba khali hai. Kuch add karo.</p>}
           <div className="lid">{brand.name}</div>
           <div className="band" />
@@ -75,6 +80,7 @@ export default function Box() {
         </div>
       </div>
       <form className="bill" onSubmit={seal} noValidate>
+        <span className="corners" aria-hidden="true"><i /><i /><i /><i /></span>
         <h2>Your order</h2>
         <h3>Total: ₹<Roll value={totalOf(items)} /></h3>
         <input placeholder="Naam" aria-label="Naam" autoComplete="name" {...field("name")} />

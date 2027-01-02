@@ -5,7 +5,7 @@ import AddButton from "../AddButton";
 import Food from "../Food";
 
 export default function Combos() {
-  const section = useSettle();
+  const section = useSettle(true);
   return (
     <section ref={section} id="combos" className="screen auto wood center">
       <h2>Combos</h2>
@@ -16,8 +16,10 @@ export default function Combos() {
           const count = c.parts.reduce((m, id) => ({ ...m, [id]: (m[id] || 0) + 1 }), {});
           return (
             <article key={c.id} className="card">
+              <span className="corners" aria-hidden="true"><i /><i /><i /><i /></span>
               <div className="shot">
                 <Food id={c.id} />
+                <span className="vapour" aria-hidden="true"><i /><i /><i /></span>
                 <span className="badge">₹{full - c.price} bachao</span>
               </div>
               <div className="body">
