@@ -34,13 +34,16 @@ export default function Header() {
   const count = Object.values(items).reduce((a, b) => a + b, 0);
   return (
     <header className={top ? "top" : ""}>
-      <a href="#fire"><strong>{brand.name}</strong></a>
+      <a className="brand" href="#fire"><strong>{brand.name}</strong></a>
       <Glide as="nav">
         {links.map(([id, label]) => (
           <a key={id} href={`#${id}`} className={here === id ? "here" : ""}>{label}</a>
         ))}
       </Glide>
-      <a className="btn on" href="#box" data-magnetic><span><Roll value={count} /> {count === 1 ? "item" : "items"} · ₹<Roll value={totalOf(items)} /></span></a>
+      <a className="btn on cart" href="#box" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8zm4 0V6.5a3 3 0 0 1 6 0V8" /></svg>
+        <span><Roll value={count} /><span className="unit"> {count === 1 ? "item" : "items"}</span> · ₹<Roll value={totalOf(items)} /></span>
+      </a>
     </header>
   );
 }
