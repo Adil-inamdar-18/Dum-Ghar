@@ -12,7 +12,7 @@ import { Steam } from "../three/Embers";
 import AddButton from "../AddButton";
 import Food from "../Food";
 import { ease } from "../../lib/motion";
-import { reducedMotion, useSettle } from "../../lib/hooks";
+import { reducedMotion } from "../../lib/hooks";
 
 // constant, warna har re-render par dish wapas upar chali jaati
 const START = [0, 6, 4];
@@ -84,7 +84,6 @@ const GENTLE = 0.9; // dish add ya remove hone par
 
 export default function Table() {
   const items = useOrder((s) => s.items);
-  const section = useSettle(true);
   // table par sirf asli dishes aati hain: combo apni dishes mein khulta hai, offer apni base dish banta hai
   const onTable = [...new Set(Object.keys(items).flatMap((id) => catalog[id].parts ?? catalog[id].base ?? id))];
   // turn radian mein hai, isliye dishes kam-zyada hone se drag ki speed nahi badalti
@@ -119,7 +118,7 @@ export default function Table() {
   const size = Math.min(2.5, 14 / Math.max(onTable.length, 4));
 
   return (
-    <section id="table" ref={section} className="screen split wood">
+    <section id="table" className="screen split wood">
       <Stage className="stage grab" camera={[0, 6.9, 7.6]} look={[0, -0.25, 0.45]} {...handlers} onPointerDown={(e) => { limit.current = DRAG; handlers.onPointerDown(e); }}>
         <Fit />
         {/* parchhai aur chamak ghoomti nahi: roshni ek hi taraf se aati hai */}

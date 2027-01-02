@@ -127,7 +127,7 @@ export default function Layers() {
 
     const next = { shown: Math.ceil(u - 0.02), sealed: u > ITEMS - 0.03 };
     setStage((old) => (old.shown === next.shown && old.sealed === next.sealed ? old : next));
-  }, 0.6);
+  }, 1);
 
   const jump = (i) => scrollTo(i === ITEMS ? 1 : i ? START + (i / ITEMS) * LENGTH : 0);
 

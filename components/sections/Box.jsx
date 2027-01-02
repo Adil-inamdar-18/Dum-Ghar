@@ -6,13 +6,11 @@ import HoldButton from "../fx/HoldButton";
 import { brand, catalog, totalOf } from "../../lib/dishes";
 import { useOrder } from "../../lib/store";
 import Food from "../Food";
-import { useSettle } from "../../lib/hooks";
 
 // thandi cheezon par bhaap nahi
 const COLD = new Set(["chaas", "raita", "phirni", "tukda"]);
 
 export default function Box() {
-  const section = useSettle(true);
   const { items, clear, add, remove } = useOrder();
   const [form, setForm] = useState({ name: "", phone: "", address: "", way: "delivery", heat: "Medium" });
   const [sealed, setSealed] = useState(false);
@@ -54,7 +52,7 @@ export default function Box() {
   };
 
   return (
-    <section ref={section} id="box" className="screen auto green split">
+    <section id="box" className="screen auto green split">
       <div className="boxwrap">
         <div className={`parcel ${sealed ? "sealed" : ""}`}>
           <ul className="inside" style={grid} inert={sealed}>

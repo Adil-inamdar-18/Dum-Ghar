@@ -101,12 +101,12 @@ header.top { background: linear-gradient(#050b09cc, #050b0900); border-color: tr
     .bed { animation: turn 160s linear infinite, pull-back linear both; animation-timeline: auto, --last; animation-range: normal, entry 0% entry 100%; }
   }
 }
-@keyframes push-in { to { scale: 1.14; translate: -3% 4%; opacity: 0.45; } }
+@keyframes push-in { to { scale: 1.06; translate: -2% 3%; opacity: 0.55; } }
 @keyframes drift-up { to { translate: 0 -9svh; opacity: 0; } }
 @keyframes sink { to { translate: 0 18svh; } }
 @keyframes rise { from { translate: 0 60px; opacity: 0.2; } }
-@keyframes dolly { from { scale: 0.88; opacity: 0.3; } }
-@keyframes pull-back { from { scale: 1.35; } }
+@keyframes dolly { from { scale: 0.96; opacity: 0.55; } }
+@keyframes pull-back { from { scale: 1.12; } }
 
 @media (prefers-reduced-motion: reduce) {
   .glide::before, .roll .digit > span, .pic img { transition: none; }
@@ -382,3 +382,35 @@ header.top { background: linear-gradient(#050b09cc, #050b0900); border-color: tr
 
 /* screen se bahar: lagataar chalne wale animation ruk jaate hain */
 [data-off] :is(.vapour i, .prop i, .mood i, .embers i, .smoke i, .sprinkle img, .coal-glow), [data-off] .over::after { animation-play-state: paused !important; }
+
+/* scroll ke saath zoom hone wali cheezein apni alag layer par, taaki har frame dobara na banein */
+.hero-fire .ring, #table > .stage { will-change: transform; }
+
+/* ---------- layers: studio lighting aur premium UI (sirf look, animation wahi) ---------- */
+/* upar se handi par spotlight, kinaron par andhera, neeche aanch ki garmi */
+.layers.lattice { background-image: radial-gradient(ellipse 34% 20% at 50% 88%, #ff8a2a45, transparent 100%), radial-gradient(ellipse 34% 62% at 50% 46%, #ffdca62e, transparent 100%), radial-gradient(ellipse 72% 88% at 50% 52%, transparent 30%, #010b09c7 78%, #000504f2), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.2' stroke-width='9' d='M75 0v48M75 102v48M0 75h48M102 75h48M48 48h54v54H48zM0 0l48 48M150 0l-48 48M0 150l48-48M150 150l-48-48'/%3E%3C/svg%3E"); background-size: auto, auto, auto, 150px; }
+.layers::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: conic-gradient(from 150deg at 50% -18%, transparent 0deg, #ffe6b80d 18deg, #ffe6b826 30deg, #ffe6b80d 42deg, transparent 60deg); }
+/* handi ke neeche peetal ki thali aur gehri parchhai */
+.layers .pot::before { content: ""; position: absolute; left: 9%; right: 9%; bottom: -2.5%; height: 19%; border-radius: 50%; background: radial-gradient(ellipse at 50% 42%, #070301 30%, #2b1306 52%, #7a4d1b 62%, #f3d08a 66%, #8a5a20 70%, #2a1406 74%, transparent 75%); filter: drop-shadow(0 12px 10px #000b); }
+.layers .pot::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 1%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, #000e, transparent); pointer-events: none; }
+
+/* naam: sunehra, neeche nakkashi wali lakeer */
+.layers .giant { color: transparent; background: linear-gradient(165deg, #fff8e4 20%, #f3d596 52%, #c8933f 88%); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(0 10px 14px #000b); padding-bottom: 0.08em; }
+.layers .line { position: relative; padding-top: 16px; color: #fbeed2; font-family: "Playfair Display", Georgia, serif; font-style: italic; line-height: 1.55; }
+.layers .line::before { content: ""; position: absolute; left: 0; top: 0; width: 110px; height: 2px; background: linear-gradient(90deg, #f3d08a, transparent); }
+
+/* parat ke naam: kaanch jaisi patti */
+.layers .tag::before { height: 7px; border: 0; background: radial-gradient(circle at 3.5px 50%, #ffe6ac 3px, transparent 3.5px), linear-gradient(#e8c37a, #e8c37a) 0 50% / 100% 1px no-repeat; }
+.layers .tag b { padding: 5px 16px 7px; border-radius: 99px; border: 1px solid #e8c37a66; background: linear-gradient(#0d221ded, #06110fed); box-shadow: 0 6px 16px #000a, inset 0 1px 0 #ffffff1f; color: #ffe2a3; }
+
+/* tabs: ek saaf patti, ginti ke saath */
+.layers > .tabs { left: 50%; right: auto; translate: -50%; width: max-content; max-width: calc(100% - 16px); counter-reset: parat; padding: 4px; border-radius: 18px; border: 1px solid #e8c37a3d; background: #030d0bd9; box-shadow: 0 12px 30px #000a, inset 0 1px 0 #ffffff14; }
+.layers > .tabs button { counter-increment: parat; }
+@media (min-width: 861px) {
+  .layers > .tabs button::before { content: counter(parat); display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; border: 1px solid #e8c37a80; color: #f3d08a; font-size: 0.72rem; }
+  .layers > .tabs button.on::before { background: linear-gradient(#ffeab0, #c8933f); color: #221204; border-color: #ffeab0; }
+}
+@media (max-width: 860px) { .layers .line { padding-top: 0; } .layers .line::before { display: none; } .layers .tag b { padding: 3px 9px 4px; } }
+@media (max-height: 520px) { .layers > .tabs { left: 16px; translate: none; } .layers .line { padding-top: 8px; } .layers > .tabs button::before { display: none; } }
+@media (max-width: 420px) { .layers > .tabs { flex-wrap: nowrap; gap: 0; } .layers > .tabs button { min-width: 0; padding: 0 7px; font-size: 0.82rem; white-space: nowrap; } }
+@media (max-height: 520px) and (min-width: 600px) { .layers > .tabs { left: 8px; bottom: 4px; padding: 2px; max-width: 40vw; } .layers > .tabs.glide { flex-wrap: wrap; gap: 0; } .layers > .tabs button { min-width: 0; min-height: 38px; padding: 0 10px; font-size: 0.85rem; } }

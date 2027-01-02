@@ -1,13 +1,11 @@
 "use client";
-import { useSettle } from "../../lib/hooks";
 import { catalog, combos } from "../../lib/dishes";
 import AddButton from "../AddButton";
 import Food from "../Food";
 
 export default function Combos() {
-  const section = useSettle(true);
   return (
-    <section ref={section} id="combos" className="screen auto wood center">
+    <section id="combos" className="screen auto wood center">
       <h2>Combos</h2>
       <p>Poora khana ek saath, alag-alag lene se sasta.</p>
       <div className="cards">
